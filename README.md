@@ -25,13 +25,14 @@ The simulator will compare candidate stops from a common race state using foreca
 | Path | Purpose |
 | --- | --- |
 | `data/raw/` | Local Mendeley release and optional FastF1 exports |
-| `data/processed/` | Local canonical lap table and chronological splits |
+| `data/processed/` | Local canonical laps, chronological splits, and prepared sequence arrays |
 | `src/` | Data preparation, training, evaluation, and simulation code |
 | `models/` | Model definitions |
 | `notebooks/` | Exploratory analysis |
 | `experiments/` | Experiment configurations and run log |
 | `figures/eda/` | Training-only exploratory figures |
-| `results/` | Preprocessing and EDA summaries, with evaluation outputs planned |
+| `figures/baseline/` | Validation figures for the three baselines |
+| `results/` | Data preparation summaries and baseline validation outputs |
 | `checkpoints/` | Local model weights |
 | `tests/` | Tests for model inputs, data splits, and pipeline behavior |
 | `docs/` | Project proposal and roadmap |
@@ -96,6 +97,28 @@ On macOS or Linux, use the following commands.
 
 If Windows extraction hits a path limit, extract under a shorter path such as `C:\f1-data` and pass `--dataset-root 'C:\f1-data'` to preprocessing. The pipeline looks recursively for the event Parquets. It writes a canonical Grand Prix table and full-row season splits under `data/processed/`, with eligibility flags and continuous history lengths. EDA reads `train.parquet` and writes six 300 DPI PNGs under `figures/eda/`. Both commands write JSON summaries under `results/`. See the [preprocessing guide](docs/preprocessing.md) and [data dictionary](docs/data_dictionary.md).
 
+## Sequence preparation and baselines
+
+After generating the Phase 3 Parquets, run these commands from the repository root in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe src/dataset.py --sequence-length 5
+.\.venv\Scripts\python.exe src/baseline.py --sequence-length 5
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+On macOS or Linux, run the equivalent commands.
+
+```bash
+.venv/bin/python src/dataset.py --sequence-length 5
+.venv/bin/python src/baseline.py --sequence-length 5
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+Five historical laps is the default. The sequence command fits imputation, scaling, and encoding on training histories and saves NumPy arrays and feature metadata under `data/processed/sequences_5/`. The baseline command reads the training and validation arrays, fits linear regression on 2022 and 2023, and evaluates all three models on the same 2024 targets. The 2025 arrays are reserved for final evaluation.
+
+Both commands accept `--sequence-length 3`, `5`, or `10`. To compare lengths on common targets, pass `--target-history-length 10` to both commands for each length. This requires each target to have ten eligible preceding laps. Output CSVs and figures reflect the latest run. The experiment log keeps one entry per model, sequence length, and target-history requirement. See the [baseline methodology](docs/baseline_methodology.md) for features, scores, and output definitions.
+
 ## Optional FastF1 collection
 
 Run these commands from the repository root with the environment's Python. FastF1 3.10.0 requires an F1 TV Access, Pro, or Premium account to download historical lap timing and weather from Formula 1. Sign in through the FastF1 CLI if you need to establish or renew authentication. [FastF1 account documentation](https://github.com/theOehrly/Fast-F1/blob/main/docs/api_reference/accounts_auth.rst)
@@ -117,7 +140,7 @@ Rerun the same command to retry failures and resume after interruptions. The col
 
 ## Project status
 
-The Mendeley audit, preprocessing, and training-only EDA are complete. Baselines, model training, evaluation, and simulation are planned.
+The Mendeley audit, preprocessing, training-only EDA, and validation baselines are complete. Recurrent models, final test evaluation, and pit-stop simulation are planned.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

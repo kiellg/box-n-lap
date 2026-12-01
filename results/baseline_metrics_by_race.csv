@@ -1,0 +1,70 @@
+model,sequence_length,target_history_length,Year,EventName,mae_seconds,n_samples
+persistence,5,5,2024,Abu Dhabi Grand Prix,0.3165589660743131,619
+persistence,5,5,2024,Australian Grand Prix,0.3647443609022556,532
+persistence,5,5,2024,Austrian Grand Prix,0.32580479041916194,835
+persistence,5,5,2024,Azerbaijan Grand Prix,0.39857966101694925,590
+persistence,5,5,2024,Bahrain Grand Prix,0.2821297134238307,663
+persistence,5,5,2024,Belgian Grand Prix,0.3167230046948352,426
+persistence,5,5,2024,British Grand Prix,1.2531094420600857,466
+persistence,5,5,2024,Canadian Grand Prix,0.4924687500000009,32
+persistence,5,5,2024,Chinese Grand Prix,0.2790649350649351,462
+persistence,5,5,2024,Dutch Grand Prix,0.3850275800711744,1124
+persistence,5,5,2024,Emilia Romagna Grand Prix,0.418366347177849,939
+persistence,5,5,2024,Hungarian Grand Prix,0.38736289381563577,857
+persistence,5,5,2024,Italian Grand Prix,0.35100292825768636,683
+persistence,5,5,2024,Japanese Grand Prix,0.4561159090909087,440
+persistence,5,5,2024,Las Vegas Grand Prix,0.4758813229571985,514
+persistence,5,5,2024,Mexico City Grand Prix,0.3791534936998857,873
+persistence,5,5,2024,Miami Grand Prix,0.2972054574638842,623
+persistence,5,5,2024,Monaco Grand Prix,0.58913824419778,991
+persistence,5,5,2024,Qatar Grand Prix,0.28051388888888895,432
+persistence,5,5,2024,Saudi Arabian Grand Prix,0.3595337726523887,607
+persistence,5,5,2024,Singapore Grand Prix,0.45159666666666654,900
+persistence,5,5,2024,Spanish Grand Prix,0.4465491071428572,896
+persistence,5,5,2024,United States Grand Prix,0.3942068311195444,527
+moving_average,5,5,2024,Abu Dhabi Grand Prix,0.3100403877221324,619
+moving_average,5,5,2024,Australian Grand Prix,0.3688233082706772,532
+moving_average,5,5,2024,Austrian Grand Prix,0.31862323353293415,835
+moving_average,5,5,2024,Azerbaijan Grand Prix,0.451582711864407,590
+moving_average,5,5,2024,Bahrain Grand Prix,0.2813641025641023,663
+moving_average,5,5,2024,Belgian Grand Prix,0.37757840375586876,426
+moving_average,5,5,2024,British Grand Prix,1.5840806866952792,466
+moving_average,5,5,2024,Canadian Grand Prix,1.158931250000001,32
+moving_average,5,5,2024,Chinese Grand Prix,0.3058584415584411,462
+moving_average,5,5,2024,Dutch Grand Prix,0.35950231316725983,1124
+moving_average,5,5,2024,Emilia Romagna Grand Prix,0.4073997870074547,939
+moving_average,5,5,2024,Hungarian Grand Prix,0.43950665110851794,857
+moving_average,5,5,2024,Italian Grand Prix,0.38287496339677873,683
+moving_average,5,5,2024,Japanese Grand Prix,0.5233836363636369,440
+moving_average,5,5,2024,Las Vegas Grand Prix,0.5784389105058368,514
+moving_average,5,5,2024,Mexico City Grand Prix,0.3649172966781215,873
+moving_average,5,5,2024,Miami Grand Prix,0.30760963081861925,623
+moving_average,5,5,2024,Monaco Grand Prix,0.6722922300706355,991
+moving_average,5,5,2024,Qatar Grand Prix,0.3784106481481477,432
+moving_average,5,5,2024,Saudi Arabian Grand Prix,0.4225074135090611,607
+moving_average,5,5,2024,Singapore Grand Prix,0.46080177777777775,900
+moving_average,5,5,2024,Spanish Grand Prix,0.4317174107142857,896
+moving_average,5,5,2024,United States Grand Prix,0.41221859582542714,527
+linear_regression,5,5,2024,Abu Dhabi Grand Prix,0.3138820533253522,619
+linear_regression,5,5,2024,Australian Grand Prix,0.34417575525248084,532
+linear_regression,5,5,2024,Austrian Grand Prix,0.31367596210489396,835
+linear_regression,5,5,2024,Azerbaijan Grand Prix,0.3870232788190069,590
+linear_regression,5,5,2024,Bahrain Grand Prix,0.28590053710197655,663
+linear_regression,5,5,2024,Belgian Grand Prix,0.43122263169890784,426
+linear_regression,5,5,2024,British Grand Prix,1.317284587679427,466
+linear_regression,5,5,2024,Canadian Grand Prix,0.4953259360808322,32
+linear_regression,5,5,2024,Chinese Grand Prix,0.5491941782207764,462
+linear_regression,5,5,2024,Dutch Grand Prix,0.374395035551274,1124
+linear_regression,5,5,2024,Emilia Romagna Grand Prix,0.4240255255420848,939
+linear_regression,5,5,2024,Hungarian Grand Prix,0.38578639802587233,857
+linear_regression,5,5,2024,Italian Grand Prix,0.3564114075096932,683
+linear_regression,5,5,2024,Japanese Grand Prix,0.45415541668986914,440
+linear_regression,5,5,2024,Las Vegas Grand Prix,0.4836512859297052,514
+linear_regression,5,5,2024,Mexico City Grand Prix,0.37537355639208403,873
+linear_regression,5,5,2024,Miami Grand Prix,0.2996515883217173,623
+linear_regression,5,5,2024,Monaco Grand Prix,0.6232913743476467,991
+linear_regression,5,5,2024,Qatar Grand Prix,0.28097443137106604,432
+linear_regression,5,5,2024,Saudi Arabian Grand Prix,0.3576516191602229,607
+linear_regression,5,5,2024,Singapore Grand Prix,0.4761361731597906,900
+linear_regression,5,5,2024,Spanish Grand Prix,0.4522372890887535,896
+linear_regression,5,5,2024,United States Grand Prix,0.42894708530016934,527

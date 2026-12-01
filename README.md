@@ -2,7 +2,7 @@
 
 **Box earlier. Lap faster.**
 
-Box N' Lap is a proposed self-defined deep learning project for CMPE 401 at UBC. It will forecast Formula 1 race lap times from the Mendeley event-level lap dataset and use the best-performing model in a simplified pit stop strategy simulator. The project deadline is December 13, 2026.
+Box N' Lap is a proposed self-defined deep learning project for CMPE 401 at UBC. It will forecast Formula 1 race lap times from the Mendeley event-level lap dataset and use the best-performing model in a simplified pit stop strategy simulator.
 
 ## Motivation
 

@@ -1,0 +1,1 @@
+experiment_id,model,sequence_length,hidden_size,learning_rate,batch_size,epochs,seed,validation_mae,validation_rmse,validation_r2,training_time,notes

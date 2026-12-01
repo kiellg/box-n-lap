@@ -1,0 +1,197 @@
+{
+  "lap_records": 46861,
+  "races": 43,
+  "drivers": 25,
+  "timed_laps": 45895,
+  "clean_pace_laps": 36089,
+  "filter_reasons_overlapping": {
+    "invalid_or_missing_lap_time": 966,
+    "inaccurate_lap": 7017,
+    "not_green_flag": 5827,
+    "pit_in": 1759,
+    "pit_out": 1744,
+    "opening_lap": 856,
+    "non_dry_or_missing_compound": 2963,
+    "missing_or_invalid_tyre_info": 621
+  },
+  "eligible_windows": {
+    "3": 27602,
+    "5": 22790,
+    "10": 13399
+  },
+  "years": [
+    2022,
+    2023
+  ],
+  "records_per_season": {
+    "2022": 23577,
+    "2023": 23284
+  },
+  "records_per_event": {
+    "2022": {
+      "Abu Dhabi Grand Prix": 1117,
+      "Australian Grand Prix": 1045,
+      "Austrian Grand Prix": 1324,
+      "Azerbaijan Grand Prix": 891,
+      "Bahrain Grand Prix": 1125,
+      "Belgian Grand Prix": 792,
+      "British Grand Prix": 815,
+      "Canadian Grand Prix": 1264,
+      "Dutch Grand Prix": 1392,
+      "Emilia Romagna Grand Prix": 1132,
+      "French Grand Prix": 958,
+      "Hungarian Grand Prix": 1383,
+      "Italian Grand Prix": 971,
+      "Japanese Grand Prix": 507,
+      "Las Vegas Grand Prix": 0,
+      "Mexico City Grand Prix": 1379,
+      "Miami Grand Prix": 1057,
+      "Monaco Grand Prix": 1179,
+      "Qatar Grand Prix": 0,
+      "Saudi Arabian Grand Prix": 820,
+      "Singapore Grand Prix": 945,
+      "Spanish Grand Prix": 1230,
+      "São Paulo Grand Prix": 1259,
+      "United States Grand Prix": 992
+    },
+    "2023": {
+      "Abu Dhabi Grand Prix": 1157,
+      "Australian Grand Prix": 1003,
+      "Austrian Grand Prix": 1354,
+      "Azerbaijan Grand Prix": 962,
+      "Bahrain Grand Prix": 1056,
+      "Belgian Grand Prix": 816,
+      "British Grand Prix": 971,
+      "Canadian Grand Prix": 1317,
+      "Dutch Grand Prix": 1343,
+      "Emilia Romagna Grand Prix": 0,
+      "French Grand Prix": 0,
+      "Hungarian Grand Prix": 1252,
+      "Italian Grand Prix": 958,
+      "Japanese Grand Prix": 880,
+      "Las Vegas Grand Prix": 946,
+      "Mexico City Grand Prix": 1282,
+      "Miami Grand Prix": 0,
+      "Monaco Grand Prix": 1515,
+      "Qatar Grand Prix": 1006,
+      "Saudi Arabian Grand Prix": 943,
+      "Singapore Grand Prix": 1088,
+      "Spanish Grand Prix": 1312,
+      "São Paulo Grand Prix": 1109,
+      "United States Grand Prix": 1014
+    }
+  },
+  "lap_time_seconds": {
+    "all_positive": {
+      "count": 45895,
+      "mean": 92.33731567708901,
+      "standard_deviation": 14.833787311020494,
+      "minimum": 67.012,
+      "median": 89.805,
+      "p95": 119.751,
+      "maximum": 282.084
+    },
+    "clean_pace": {
+      "count": 36089,
+      "mean": 88.9557131535925,
+      "standard_deviation": 11.176696234917811,
+      "minimum": 67.012,
+      "median": 86.93,
+      "p95": 110.4294,
+      "maximum": 149.321
+    }
+  },
+  "lap_time_plot_limits_seconds": [
+    69.49741,
+    145.80477999999997
+  ],
+  "tyre_compound_counts": {
+    "HARD": 19048,
+    "MEDIUM": 17201,
+    "SOFT": 7649,
+    "INTERMEDIATE": 2170,
+    "WET": 424,
+    "Unreported": 369
+  },
+  "tyre_age_plotted_groups": {
+    "Bahrain Grand Prix": {
+      "HARD": 18,
+      "MEDIUM": 13,
+      "SOFT": 17
+    },
+    "British Grand Prix": {
+      "HARD": 14,
+      "MEDIUM": 30,
+      "SOFT": 19
+    },
+    "Hungarian Grand Prix": {
+      "HARD": 32,
+      "MEDIUM": 27,
+      "SOFT": 15
+    }
+  },
+  "tyre_age_minimum_laps_per_group": 10,
+  "example_driver": {
+    "year": 2023,
+    "event": "Bahrain Grand Prix",
+    "driver": "VER",
+    "lap_records": 57,
+    "pit_in_laps": [
+      14.0,
+      36.0
+    ],
+    "pit_out_laps": [
+      15.0,
+      37.0
+    ]
+  },
+  "missing_values": {
+    "Driver": 0,
+    "Team": 0,
+    "LapNumber": 0,
+    "LapTime": 966,
+    "Sector1Time": 1023,
+    "Sector2Time": 91,
+    "Sector3Time": 180,
+    "Compound": 369,
+    "TyreLife": 555,
+    "FreshTyre": 0,
+    "Stint": 0,
+    "IsAccurate": 0,
+    "TrackStatus": 0,
+    "PitInTime": 45102,
+    "PitOutTime": 45117,
+    "Position": 81,
+    "Time": 0,
+    "Year": 0,
+    "EventName": 0,
+    "Session": 0,
+    "AirTemp": 0,
+    "TrackTemp": 0,
+    "Humidity": 0,
+    "Pressure": 0,
+    "Rainfall": 0,
+    "WindSpeed": 0,
+    "WindDirection": 0,
+    "IsSafetyCar": 0,
+    "IsVSC": 0,
+    "ValidLapTime": 0,
+    "AccurateLap": 0,
+    "GreenFlagLap": 0,
+    "PitInLap": 0,
+    "PitOutLap": 0,
+    "OpeningLap": 0,
+    "DryTyre": 0,
+    "HasTyreInfo": 0,
+    "CleanPaceEligible": 0,
+    "CleanHistoryLaps": 0
+  },
+  "figures": [
+    "lap_records_by_season_event.png",
+    "lap_time_distributions.png",
+    "tyre_compounds.png",
+    "tyre_age_vs_lap_pace.png",
+    "driver_lap_progression.png",
+    "missingness_and_filtering.png"
+  ]
+}

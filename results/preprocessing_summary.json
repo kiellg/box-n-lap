@@ -1,0 +1,151 @@
+{
+  "dataset_doi": "10.17632/djr8rnjtjp.1",
+  "event_files": 95,
+  "source_lap_records": 104140,
+  "excluded_preseason_events": [
+    {
+      "year": 2022,
+      "event": "Pre-Season Test",
+      "lap_records": 992
+    },
+    {
+      "year": 2022,
+      "event": "Pre-Season Track Session",
+      "lap_records": 815
+    },
+    {
+      "year": 2023,
+      "event": "Pre-Season Testing",
+      "lap_records": 971
+    },
+    {
+      "year": 2024,
+      "event": "Pre-Season Testing",
+      "lap_records": 1177
+    },
+    {
+      "year": 2025,
+      "event": "Pre-Season Testing",
+      "lap_records": 1229
+    }
+  ],
+  "model_input_columns": [
+    "LapTime",
+    "LapNumber",
+    "Driver",
+    "Team",
+    "EventName",
+    "Compound",
+    "TyreLife",
+    "Stint",
+    "Position",
+    "TrackStatus"
+  ],
+  "target_key": [
+    "Year",
+    "EventName",
+    "Driver",
+    "LapNumber"
+  ],
+  "target_column": "LapTime",
+  "canonical": {
+    "lap_records": 98956,
+    "races": 90,
+    "drivers": 31,
+    "timed_laps": 97411,
+    "clean_pace_laps": 77554,
+    "filter_reasons_overlapping": {
+      "invalid_or_missing_lap_time": 1545,
+      "inaccurate_lap": 13502,
+      "not_green_flag": 10557,
+      "pit_in": 3394,
+      "pit_out": 3392,
+      "opening_lap": 1794,
+      "non_dry_or_missing_compound": 7278,
+      "missing_or_invalid_tyre_info": 1147
+    },
+    "eligible_windows": {
+      "3": 61300,
+      "5": 51983,
+      "10": 33122
+    }
+  },
+  "splits": {
+    "train": {
+      "years": [
+        2022,
+        2023
+      ],
+      "lap_records": 46861,
+      "races": 43,
+      "drivers": 25,
+      "timed_laps": 45895,
+      "clean_pace_laps": 36089,
+      "filter_reasons_overlapping": {
+        "invalid_or_missing_lap_time": 966,
+        "inaccurate_lap": 7017,
+        "not_green_flag": 5827,
+        "pit_in": 1759,
+        "pit_out": 1744,
+        "opening_lap": 856,
+        "non_dry_or_missing_compound": 2963,
+        "missing_or_invalid_tyre_info": 621
+      },
+      "eligible_windows": {
+        "3": 27602,
+        "5": 22790,
+        "10": 13399
+      }
+    },
+    "validation": {
+      "years": [
+        2024
+      ],
+      "lap_records": 26606,
+      "races": 24,
+      "drivers": 24,
+      "timed_laps": 26381,
+      "clean_pace_laps": 21354,
+      "filter_reasons_overlapping": {
+        "invalid_or_missing_lap_time": 225,
+        "inaccurate_lap": 3049,
+        "not_green_flag": 2010,
+        "pit_in": 849,
+        "pit_out": 840,
+        "opening_lap": 478,
+        "non_dry_or_missing_compound": 2215,
+        "missing_or_invalid_tyre_info": 0
+      },
+      "eligible_windows": {
+        "3": 17390,
+        "5": 15031,
+        "10": 10127
+      }
+    },
+    "test": {
+      "years": [
+        2025
+      ],
+      "lap_records": 25489,
+      "races": 23,
+      "drivers": 21,
+      "timed_laps": 25135,
+      "clean_pace_laps": 20111,
+      "filter_reasons_overlapping": {
+        "invalid_or_missing_lap_time": 354,
+        "inaccurate_lap": 3436,
+        "not_green_flag": 2720,
+        "pit_in": 786,
+        "pit_out": 808,
+        "opening_lap": 460,
+        "non_dry_or_missing_compound": 2100,
+        "missing_or_invalid_tyre_info": 526
+      },
+      "eligible_windows": {
+        "3": 16308,
+        "5": 14162,
+        "10": 9596
+      }
+    }
+  }
+}

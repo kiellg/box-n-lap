@@ -1,6 +1,34 @@
 # Box N' Lap data dictionary
 
-## Sources and files
+## Primary Mendeley source
+
+The pipeline uses event-level Parquets from Tanvinur Rahman Siam's *Multi-Season Formula 1 Lap Dataset with Race-Control-Based Safety Car Labels (2022-2025)*, version 1, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. The file pattern is `datasets/year=*/event=*_session=R.parquet` within the release. Five pre-season events carry session value `R` and are excluded by name. Miami 2023 and Spain 2025 are absent. [Mendeley release](https://data.mendeley.com/datasets/djr8rnjtjp/1)
+
+The canonical table `data/processed/canonical_laps.parquet` and the three split Parquets have one row per Grand Prix driver-lap. The unique key is `(Year, EventName, Driver, LapNumber)`. The table retains the 29 source columns plus the 10 flags and history fields below. The pipeline maps literal missing compound strings to nulls. It retains all Grand Prix rows, including missing lap times and pit laps.
+
+| Field | Unit or meaning |
+| --- | --- |
+| `Year`, `EventName`, `Session`, `Driver`, `Team` | Season, event label, source session label, driver abbreviation, and team |
+| `LapNumber` | Positive whole-number lap index within a driver-race |
+| `LapTime`, `Sector1Time`, `Sector2Time`, `Sector3Time` | Durations in decimal seconds |
+| `Time`, `PitInTime`, `PitOutTime` | Lap-end, pit-entry, and pit-exit offsets in decimal seconds on the session clock. Pit offsets are usually null on ordinary laps. |
+| `Compound`, `TyreLife`, `Stint`, `FreshTyre` | Compound name, accumulated tyre age in laps, stint number, and new-set flag |
+| `Position`, `TrackStatus`, `IsAccurate` | Lap-end position, track codes observed over the lap, and source timing accuracy flag. `TrackStatus = '1'` indicates clear track throughout the recorded lap. |
+| `AirTemp`, `TrackTemp`, `Humidity`, `Pressure` | Celsius, Celsius, percent, and millibars |
+| `WindSpeed`, `WindDirection`, `Rainfall` | Metres per second, degrees, and boolean rain flag |
+| `IsSafetyCar`, `IsVSC` | Publisher's binary lap labels |
+
+Weather is supplied at lap level without the original observation timestamps or a documented join rule. Weather and the publisher's safety-car labels are retained for provenance and excluded from the initial model input list. See the [dataset audit](dataset_audit.md) for source types and missingness and the [preprocessing guide](preprocessing.md) for exact eligibility rules.
+
+| Derived field | Meaning |
+| --- | --- |
+| `ValidLapTime`, `AccurateLap`, `GreenFlagLap` | Finite positive lap duration, true source accuracy flag, and exact clear-track code `1` |
+| `PitInLap`, `PitOutLap`, `OpeningLap` | Recorded pit entry, recorded pit exit, and lap number 1 |
+| `DryTyre`, `HasTyreInfo` | Known dry compound, and available compound with positive whole-number age and stint |
+| `CleanPaceEligible` | Valid, accurate, green lap after lap 1, with no recorded pit entry or exit and valid dry tyre information |
+| `CleanHistoryLaps` | Consecutive eligible laps immediately preceding this eligible lap in its driver-race. Zero at a run start or an ineligible lap. |
+
+## Optional FastF1 exports
 
 The collector uses FastF1 3.10.0 event metadata and the full Grand Prix `Race` session for each selected round from 2022 through 2025. It requests lap timing, track and session status, weather, and race-control messages. Race-control messages provide lap deletion flags. The collector disables high-frequency car and position telemetry. [FastF1 session loading](https://github.com/theOehrly/Fast-F1/blob/main/docs/getting_started/basics.rst)
 
@@ -12,7 +40,7 @@ The collector uses FastF1 3.10.0 event metadata and the full Grand Prix `Race` s
 
 The collector writes UTF-8 CSVs. Local exports and the persistent `.fastf1_cache/` directory are ignored by Git.
 
-## Lap CSV columns
+### Lap CSV columns
 
 All duration and timestamp columns are decimal seconds. Session timestamps are offsets on FastF1's session clock. [FastF1 lap data reference](https://github.com/theOehrly/Fast-F1/blob/main/docs/api_reference/timing_data.rst)
 
@@ -41,7 +69,7 @@ All duration and timestamp columns are decimal seconds. Session timestamps are o
 | `Deleted` | Lap deletion flag derived from race-control messages | Boolean |
 | `FastF1Generated` | Whether FastF1 added the lap record itself | Boolean |
 
-## Weather CSV columns
+### Weather CSV columns
 
 Weather observations retain their original session offsets converted to seconds. FastF1 generally reports weather once per minute. Weather remains in its own CSV. [FastF1 weather field definitions](https://github.com/theOehrly/Fast-F1/blob/main/fastf1/_api.py)
 
@@ -56,7 +84,7 @@ Weather observations retain their original session offsets converted to seconds.
 | `WindDirection` | Wind direction from 0 through 359 | Degrees |
 | `Pressure` | Air pressure | Millibars |
 
-## Collection summary columns
+### Collection summary columns
 
 | Column | Definition |
 | --- | --- |
@@ -70,12 +98,12 @@ Weather observations retain their original session offsets converted to seconds.
 
 A refresh that fails during download or staging retains the previous successful export and records the refresh error. If an interruption leaves a round `in_progress`, the next run retries it. A failed season schedule lookup appears in the console because the schedule may be needed to identify the affected races.
 
-## Missing values and limitations
+### Missing values and limitations
 
 - Missing source values and unavailable columns export as empty cells. An empty cell in `PitInTime` or `PitOutTime` is normal on laps with no corresponding recorded pit activity. The collector preserves supplied zero and `False` values.
 - A race with lap records but unavailable weather has a header-only weather file and a warning in the summary. Use `--force` to try fetching the weather again. Unavailable or empty lap timing is a race failure.
 - FastF1 may encode missing or unparseable weather fields as `0` or `False` before the collector sees them. The CSV preserves those upstream values because the parsed data cannot distinguish them from reported observations. [FastF1 weather parsing implementation](https://github.com/theOehrly/Fast-F1/blob/main/fastf1/_api.py)
-- Timing quality and source availability vary by race. FastF1 can synthesize records for some retirements, and disabling telemetry can limit its ability to refine timing for those records. Use the flags and missing fields when defining lap eligibility in Phase 3. [FastF1 lap timing implementation](https://github.com/theOehrly/Fast-F1/blob/main/fastf1/core.py)
+- Timing quality and source availability vary by race. FastF1 can synthesize records for some retirements, and disabling telemetry can limit its ability to refine timing for those records. [FastF1 lap timing implementation](https://github.com/theOehrly/Fast-F1/blob/main/fastf1/core.py)
 - Several fields summarize events through a lap's completion. For next-lap forecasting, use only records and weather observations available by the forecast cutoff. During later preparation, any weather match should use an observation timestamp at or before that cutoff.
 
 ## Dataset split
@@ -86,4 +114,4 @@ A refresh that fails during download or staging retains the previous successful 
 | Validation | 2024 |
 | Test | 2025 |
 
-Raw collection preserves season and round identifiers for applying the split during preparation. Fit any learned preprocessing on the training seasons and reserve 2025 for final evaluation.
+The processed Mendeley files use the `Year` and `EventName` identifiers to group races. Fit any learned preprocessing on the training seasons and reserve 2025 for final evaluation.

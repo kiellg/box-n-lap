@@ -54,11 +54,36 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-Install PyTorch separately when the modeling phase begins. Use `.fastf1_cache/` for the project's local FastF1 cache when data collection begins.
+Install PyTorch separately when the modeling phase begins.
+
+## Data collection
+
+Run these commands from the repository root with the environment's Python. FastF1 3.10.0 requires an F1 TV Access, Pro, or Premium account to download historical lap timing and weather from Formula 1. Sign in through the FastF1 CLI if you need to establish or renew authentication. [FastF1 account documentation](https://github.com/theOehrly/Fast-F1/blob/main/docs/api_reference/accounts_auth.rst)
+
+```bash
+python -m fastf1 auth f1tv --authenticate
+```
+
+Start with Bahrain 2024, round 1. After checking its exports, run the four-season collection.
+
+```bash
+python src/collect_data.py --years 2024 --rounds 1
+python src/collect_data.py --years 2022 2023 2024 2025
+```
+
+`--rounds` selects the listed Grand Prix round numbers in each requested year. The collector loads the full race session and writes separate lap and timestamped weather CSVs under `data/raw/<year>/`. It keeps a per-race record in `data/raw/collection_summary.csv` and reuses the `.fastf1_cache/` cache on subsequent runs.
+
+Rerun the same command to retry failures and resume after interruptions. The collector skips completed races with both exports present. Add `--force` to rebuild selected exports using FastF1's cache. Individual race failures are logged and collection continues. If FastF1 reaches a hard rate limit, rerun the command later to resume. Read the [data dictionary](docs/data_dictionary.md) for column definitions, timing units, and missing-data behavior.
+
+Run the collector's offline tests with the project dependencies installed.
+
+```bash
+python -m unittest discover -s tests -v
+```
 
 ## Project status
 
-Repository scaffold initialized. Data collection, model training, evaluation, and simulation are planned.
+The repository scaffold and FastF1 collector are implemented. Data preparation, model training, evaluation, and simulation are planned.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

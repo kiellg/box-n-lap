@@ -176,9 +176,29 @@ After all 18 runs are complete, generate the seed summaries, paired race bootstr
 
 Outputs go to `results/reproducibility/` and `figures/reproducibility/`. [Statistical methodology and outputs](docs/reproducibility.md)
 
+## Phase 6B sequence length
+
+The length study uses residual prediction with 3, 5, and 10 input laps, three architectures, and three seeds. All 27 runs use the same targets, selected by the ten-lap eligibility requirement. The recalculated persistence MAE is 0.440691 s on this 2024 cohort. [Sequence-length design and baseline results](docs/sequence_length_experiments.md)
+
+From the repository root in PowerShell, prepare the train and validation arrays and reference baselines, preview the run plan, and start training manually when ready.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.sequence_length_data
+.\.venv\Scripts\python.exe -m src.compare_sequence_lengths --plan
+.\experiments\run_sequence_lengths.ps1
+```
+
+The runner skips verified completed runs and resumes interrupted runs. After all 27 finish, generate the comparison tables and 300 DPI figures.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_sequence_lengths
+```
+
+For individual training commands, use the sequence-length guide. [Individual runs and resuming](docs/sequence_length_experiments.md#individual-training)
+
 ## Project status
 
-The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5 completed the six seed 42 model runs. Phase 6A verified the archived runs and prepared the stability analysis. The twelve additional runs are pending manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
+The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5 completed the six seed 42 runs, and Phase 6A completed the three-seed comparisons. Phase 6B prepared the common-cohort arrays and reference baselines. Its 27 recurrent runs are pending manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

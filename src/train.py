@@ -1,7 +1,6 @@
 """Train one recurrent forecaster on 2022-2023 and validate on 2024."""
 
 import argparse
-import hashlib
 import json
 import re
 import sqlite3
@@ -23,8 +22,11 @@ from models.rnn import RNNRegressor
 from .baseline import load_baseline_splits, regression_metrics
 from .dataset import (
     PROCESSED_DIR, SequenceSplit, add_sequence_arguments, check_split_years, sequence_directory, sequence_lengths,
+    split_digest,
 )
 from .recurrent_evaluation import TargetTransform, Validation, race_metrics, synchronize, validation_rows
+from .sequence_length_data import RESULTS_DIR as LENGTH_RESULTS_DIR
+from .sequence_length_data import SEQUENCE_RUNS, expected_run, load_common_length
 from .training_artifacts import (
     EXPERIMENTS, RESULTS_DIR, SEED_RUNS, SMOKE_DIR, capture_rng, export_epoch, load_checkpoint, output_lock,
     read_json, record_experiment, restore_rng, save_checkpoint, save_frame, save_json, seed_randomness,
@@ -80,7 +82,17 @@ class TrainConfig:
             raise ValueError("Dropout must be in [0, 1) and learning rate must be finite and positive")
         if not 0 <= self.seed < 2**32 or (self.smoke and self.epochs > 2):
             raise ValueError("Seed must be an unsigned 32-bit integer and smoke tests can use at most two epochs")
-        return sequence_lengths(self.sequence_length, self.target_history_length)
+        length, cohort = sequence_lengths(self.sequence_length, self.target_history_length)
+        if canonical.startswith("SEQ_"):
+            expected = expected_run(identifier)
+            actual = {**asdict(self), "target_history_length": cohort}
+            excluded = {"device", "epochs", "smoke"} if self.smoke else {"device"}
+            different = [key for key in actual if key in expected and key not in excluded and actual[key] != expected[key]]
+            if not self.smoke and self.device not in ("cuda", expected["device"]):
+                different.append("device")
+            if different:
+                raise ValueError(f"{identifier} differs from the sequence-length design in: {', '.join(different)}")
+        return length, cohort
 
 
 def resolve_device(requested):
@@ -104,14 +116,6 @@ def sample_split(data, size, seed):
                          data.lap_time_history[rows])
 
 
-def split_digest(data):
-    digest = hashlib.sha256()
-    for array in (data.X, data.y, data.lap_time_history):
-        digest.update(np.ascontiguousarray(array).view(np.uint8))
-    digest.update(pd.util.hash_pandas_object(data.target_ids, index=False).to_numpy())
-    return digest.hexdigest()
-
-
 def train_epoch(model, optimizer, loss_function, X, y, device, batch_size, description):
     model.train()
     total_loss = torch.zeros((), device=device)
@@ -132,7 +136,8 @@ def train_epoch(model, optimizer, loss_function, X, y, device, batch_size, descr
 
 def start_or_resume(directory, config, transform, model, optimizer, device, resume):
     path = directory / "latest.pt"
-    if (config["experiment_id"] in SEED_RUNS and not config["smoke"]
+    if ((config["experiment_id"] in SEED_RUNS or config["experiment_id"] in SEQUENCE_RUNS)
+            and not config["smoke"]
             and (directory / "metrics.json").is_file()):
         raise ValueError(f"Experiment already completed in {directory}")
     if resume:
@@ -199,6 +204,9 @@ def finish_experiment(directory, state, model, validation):
 def run_experiment(options, train, validation, feature_names, directory, resume=False):
     length, cohort = options.validate()
     device = resolve_device(options.device)
+    if (options.experiment_id in SEQUENCE_RUNS and not options.smoke
+            and str(device) != expected_run(options.experiment_id)["device"]):
+        raise ValueError("Sequence-length experiments require cuda:0")
     input_size = len(feature_names)
     for name, data in (("train", train), ("validation", validation)):
         check_split_years(data.target_ids["Year"], name)
@@ -305,10 +313,17 @@ def main(argv=None):
     options = TrainConfig(**vars(args))
     try:
         length, cohort = options.validate()
-        directory = sequence_directory(PROCESSED_DIR, length, cohort)
-        train, validation = load_baseline_splits(PROCESSED_DIR, length, cohort)
-        metadata = json.loads((directory / "preprocessing.json").read_text(encoding="utf-8"))
-        root = SMOKE_DIR if args.smoke else RESULTS_DIR
+        if options.experiment_id in SEQUENCE_RUNS:
+            splits, metadata = load_common_length(PROCESSED_DIR, length)
+            train, validation = splits["train"], splits["validation"]
+            root = LENGTH_RESULTS_DIR / "runs"
+        else:
+            directory = sequence_directory(PROCESSED_DIR, length, cohort)
+            train, validation = load_baseline_splits(PROCESSED_DIR, length, cohort)
+            metadata = json.loads((directory / "preprocessing.json").read_text(encoding="utf-8"))
+            root = RESULTS_DIR
+        if args.smoke:
+            root = SMOKE_DIR
         run_experiment(options, train, validation, metadata["feature_names"], root / options.experiment_id, resume)
     except KeyboardInterrupt:
         parser.exit(130)

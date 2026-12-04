@@ -11,12 +11,11 @@ import numpy as np
 import pandas as pd
 
 from .baseline import ACTUAL, PREDICTED, load_baseline_splits, regression_metrics
-from .dataset import PROCESSED_DIR, sequence_directory
+from .dataset import PROCESSED_DIR, sequence_directory, split_digest
 from .preprocess import ROOT
 from .recurrent_evaluation import TargetTransform, align_validation
-from .train import split_digest
 from .training_artifacts import (
-    EXPERIMENTS, RESULTS_DIR, SEED_RUNS, STUDY_SEEDS, load_checkpoint, read_completed_history,
+    EXPERIMENTS, PHASE5_SETTINGS, RESULTS_DIR, SEED_RUNS, STUDY_SEEDS, load_checkpoint, read_completed_history,
     read_json, save_frame, verify_seed_variant,
 )
 
@@ -53,9 +52,7 @@ def load_study_data(processed_dir, baseline_dir):
     if not np.allclose(persistence[PREDICTED], validation.lap_time_history[:, -1], atol=1e-9, rtol=0):
         raise ValueError("Stored persistence predictions differ from the last completed lap times")
     settings = {
-        "sequence_length": 5, "target_history_length": 5, "hidden_size": 64, "num_layers": 1,
-        "dropout": 0.0, "batch_size": 128, "learning_rate": 0.001, "epochs": 100, "patience": 10,
-        "optimizer": "Adam", "loss": "Huber", "huber_delta": 1.0, "smoke": False,
+        **PHASE5_SETTINGS, "sequence_length": 5, "target_history_length": 5, "smoke": False,
         "feature_names": features, "input_size": len(features), "train_samples": len(train.y),
         "validation_samples": len(validation.y), "train_digest": split_digest(train),
         "validation_digest": split_digest(validation),
@@ -157,14 +154,14 @@ def collect_seed_runs(run_dir, anchors, study):
     return runs
 
 
-def summarize_seeds(seed_metrics, persistence_mae):
+def summarize_seeds(seed_metrics, persistence_mae, extra_groups=()):
     if not np.isfinite(persistence_mae) or persistence_mae <= 0:
         raise ValueError("Percentage improvement requires positive, finite persistence MAE")
     rows = seed_metrics.assign(
         beats_persistence=seed_metrics["mae_seconds"].lt(persistence_mae),
         time_per_epoch_seconds=seed_metrics["training_time_seconds"] / seed_metrics["epochs_completed"],
     )
-    summary = rows.groupby(["configuration", "architecture", "prediction_mode", "parameter_count"],
+    summary = rows.groupby(["configuration", "architecture", "prediction_mode", "parameter_count", *extra_groups],
                            sort=False, as_index=False).agg(
         seed_count=("seed", "size"),
         mean_mae_seconds=("mae_seconds", "mean"), std_mae_seconds=("mae_seconds", "std"),
@@ -178,10 +175,8 @@ def summarize_seeds(seed_metrics, persistence_mae):
                           mae_improvement_vs_persistence_pct=100 * (1 - summary["mean_mae_seconds"] / persistence_mae))
 
 
-def paired_race_bootstrap(race_mae, replicates=BOOTSTRAP_REPLICATES, seed=BOOTSTRAP_SEED):
-    """Resample entire races together and recompute the pooled lap-weighted differences."""
-    count = race_mae["n_samples"].to_numpy()
-    differences = race_mae[RESIDUAL_CASES].subtract(race_mae["persistence"], axis=0).to_numpy()
+def bootstrap_race_differences(differences, count, replicates, seed):
+    """Estimate paired lap-weighted differences using the same whole-race draws for every column."""
     race_count = len(count)
     if race_count < 2 or replicates < 1 or not (np.isfinite(count) & (count > 0)).all() or not np.isfinite(differences).all():
         raise ValueError("Bootstrap requires at least two races with finite scores and positive lap counts")
@@ -189,11 +184,18 @@ def paired_race_bootstrap(race_mae, replicates=BOOTSTRAP_REPLICATES, seed=BOOTST
     sampled = np.random.default_rng(seed).integers(race_count, size=(replicates, race_count))
     draws = totals[sampled].sum(axis=1) / count[sampled].sum(axis=1)[:, None]
     low, high = np.quantile(draws, [0.025, 0.975], axis=0)
+    return totals.sum(axis=0) / count.sum(), low, high
+
+
+def paired_race_bootstrap(race_mae, replicates=BOOTSTRAP_REPLICATES, seed=BOOTSTRAP_SEED):
+    count = race_mae["n_samples"].to_numpy()
+    differences = race_mae[RESIDUAL_CASES].subtract(race_mae["persistence"], axis=0).to_numpy()
+    mean, low, high = bootstrap_race_differences(differences, count, replicates, seed)
     return pd.DataFrame({
         "configuration": RESIDUAL_CASES, "architecture": [EXPERIMENTS[case][0] for case in RESIDUAL_CASES],
-        "mean_mae_difference_seconds": totals.sum(axis=0) / count.sum(),
+        "mean_mae_difference_seconds": mean,
         "ci95_lower_seconds": low, "ci95_upper_seconds": high,
-        "n_grands_prix": race_count, "n_samples": count.sum(), "bootstrap_replicates": replicates,
+        "n_grands_prix": len(count), "n_samples": count.sum(), "bootstrap_replicates": replicates,
         "bootstrap_seed": seed,
     })
 

@@ -241,3 +241,4 @@ fastf1_http_cache.sqlite*
 # Local neural training state and smoke-test artifacts
 /results/deep_learning/*/run.sqlite*
 /results/deep_learning_smoke/
+/results/sequence_length/runs/*/run.sqlite*

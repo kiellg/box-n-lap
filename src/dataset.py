@@ -1,6 +1,7 @@
 """Prepare aligned, train-fitted lap sequences from the Phase 3 Parquets."""
 
 import argparse
+import hashlib
 import json
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +29,7 @@ else:
 PROCESSED_DIR = ROOT / "data" / "processed"
 DEFAULT_SEQUENCE_LENGTH = 5
 MISSING_CATEGORY = "__missing__"
+SEQUENCE_COLUMNS = list(dict.fromkeys(LAP_KEY + MODEL_FEATURES + ["CleanPaceEligible", "CleanHistoryLaps"]))
 
 
 @dataclass
@@ -36,6 +38,15 @@ class SequenceSplit:
     y: np.ndarray
     target_ids: pd.DataFrame
     lap_time_history: np.ndarray
+
+
+def split_digest(data):
+    """Fingerprint sequence arrays and their ordered target keys."""
+    digest = hashlib.sha256()
+    for array in (data.X, data.y, data.lap_time_history):
+        digest.update(np.ascontiguousarray(array).view(np.uint8))
+    digest.update(pd.util.hash_pandas_object(data.target_ids, index=False).to_numpy())
+    return digest.hexdigest()
 
 
 def sequence_lengths(sequence_length, target_history_length=None):
@@ -159,14 +170,13 @@ def prepare_sequences(processed_dir, sequence_length=DEFAULT_SEQUENCE_LENGTH, ta
     sequence_length, target_history_length = sequence_lengths(sequence_length, target_history_length)
     output = sequence_directory(processed_dir, sequence_length, target_history_length)
     output.mkdir(parents=True, exist_ok=True)
-    columns = list(dict.fromkeys(LAP_KEY + MODEL_FEATURES + ["CleanPaceEligible", "CleanHistoryLaps"]))
     metadata = {"sequence_length": sequence_length, "target_history_length": target_history_length,
                 "target_unit": "seconds", "splits": {}}
 
     with TemporaryDirectory(dir=output) as staging_dir:
         staging = Path(staging_dir)
         for split in SPLIT_YEARS:
-            frame = pd.read_parquet(processed_dir / f"{split}.parquet", columns=columns, engine="pyarrow")
+            frame = pd.read_parquet(processed_dir / f"{split}.parquet", columns=SEQUENCE_COLUMNS, engine="pyarrow")
             check_split_years(frame["Year"], split)
             laps, history, targets = build_windows(frame, sequence_length, target_history_length)
             if split == "train":

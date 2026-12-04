@@ -22,6 +22,10 @@ EXPERIMENTS = {
 }
 STUDY_SEEDS = (42, 123, 2026)
 SEED_RUNS = {f"{case}_s{seed}": (case, seed) for seed in STUDY_SEEDS[1:] for case in EXPERIMENTS}
+PHASE5_SETTINGS = {
+    "hidden_size": 64, "num_layers": 1, "dropout": 0.0, "batch_size": 128,
+    "learning_rate": 0.001, "epochs": 100, "patience": 10, "optimizer": "Adam", "loss": "Huber", "huber_delta": 1.0,
+}
 RESULTS_DIR = ROOT / "results" / "deep_learning"
 SMOKE_DIR = ROOT / "results" / "deep_learning_smoke"
 LOG_PATH = ROOT / "experiments" / "experiment_log.csv"

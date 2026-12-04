@@ -230,9 +230,28 @@ Start training manually with `.\experiments\run_feature_ablation.ps1`. The runne
 
 Results and figures go to `results/feature_ablation/` and `figures/feature_ablation/`. [Feature definitions, diagnostics, and individual training commands](docs/feature_ablation.md)
 
+## Phase 8A frozen evaluation
+
+The validation audit verified 90 completed neural runs. The final manifest freezes 30 best checkpoints across ten configurations and all three seeds. LSTM LAPONLY H64 is the primary validation-selected configuration, with persistence as its primary reference. [Frozen manifest](experiments/final_evaluation_manifest.json) · [Evaluation protocol](docs/final_evaluation_protocol.md)
+
+Run the audit and verify the frozen artifacts from the repository root in PowerShell. These commands read training and validation artifacts and verify checkpoints.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.audit_validation
+.\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
+```
+
+After explicit authorization of Phase 8B, this command opens the held-out 2025 sequences and produces the final tables and figures.
+
+```powershell
+.\.venv\Scripts\python.exe -u -m src.evaluate_final --confirm-test-evaluation --device cuda:0
+```
+
+The output directories are `results/final_test/` and `figures/final_test/`. Model selection and hyperparameters are frozen before the 2025 results are observed.
+
 ## Project status
 
-The instructor approved the project. The data pipeline, 2024 baselines, architecture comparison, seed stability study, sequence-length study, and capacity study are complete. Phase 7 verified the nine full-feature references and prepared 27 ablations for manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
+The instructor approved the project. The data pipeline and all major 2024 validation studies through feature ablation are complete. Phase 8A froze the final comparison. The 2025 evaluation awaits explicit authorization, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

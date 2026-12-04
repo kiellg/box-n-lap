@@ -95,17 +95,22 @@ def race_metrics(rows):
 
 def align_validation(reference, predictions):
     """Return predictions ordered like the reference, requiring exactly the same targets."""
+    return align_predictions(reference, predictions, "validation")
+
+
+def align_predictions(reference, predictions, split):
     for rows in (reference, predictions):
-        check_split_years(rows["Year"], "validation")
+        check_split_years(rows["Year"], split)
         if rows[LAP_KEY].isna().any().any() or rows.duplicated(LAP_KEY).any():
-            raise ValueError("Validation target identifiers must be complete and unique")
+            raise ValueError(f"{split.capitalize()} target identifiers must be complete and unique")
     expected = pd.MultiIndex.from_frame(reference[LAP_KEY])
     observed = pd.MultiIndex.from_frame(predictions[LAP_KEY])
     if len(expected) != len(observed) or not expected.isin(observed).all():
-        raise ValueError("Validation target identifiers differ")
+        raise ValueError(f"{split.capitalize()} target identifiers differ")
     aligned = predictions.set_index(LAP_KEY).reindex(expected).reset_index()
-    if not np.allclose(aligned[ACTUAL], reference[ACTUAL], rtol=0, atol=1e-9):
-        raise ValueError("Observed lap times differ for identical validation target identifiers")
+    if (not np.isfinite(reference[ACTUAL]).all()
+            or not np.allclose(aligned[ACTUAL], reference[ACTUAL], rtol=0, atol=1e-9)):
+        raise ValueError(f"Observed lap times differ or are nonfinite for identical {split} target identifiers")
     if not np.isfinite(aligned[PREDICTED]).all():
-        raise ValueError("Validation predictions must be finite")
+        raise ValueError(f"{split.capitalize()} predictions must be finite")
     return aligned

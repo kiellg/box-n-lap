@@ -9,7 +9,7 @@ The instructor approved the self-defined CMPE 401 project, *Box N' Lap: A Compar
 | 1. Initialize the repository | Complete | Project structure, initial dependencies, approved proposal, and experiment log |
 | 2. Define and prepare the data | Complete | Mendeley event-level Parquet workflow, race-session inventory, documented lap eligibility and feature timing, and training-only EDA. The split uses 2022-2023 for training, 2024 for validation, and 2025 for testing within the same technical regulation era. |
 | 3. Establish baselines | Complete | Sequence generation and shared 2024 validation for persistence, moving average, and linear regression |
-| 4. Compare recurrent architectures | Feature ablations pending | Phases 5 and 6 completed the architecture, seed, sequence-length, and hidden-size comparisons. Phase 7 prepared feature ablations on the original five-lap cohort. Freeze the selected configurations before evaluating 2025. |
+| 4. Compare recurrent architectures | Validation complete | Phases 5 through 7 completed the architecture, seed, sequence-length, hidden-size, and feature comparisons. Phase 8A froze the final configurations. Held-out evaluation awaits authorization. |
 | 5. Investigate pit-stop simulation | Optional | Compare candidate stop laps only if multi-lap validation and the stated assumptions support the comparison. Check sensitivity to the assumed net pit loss. |
 | 6. Package the course submission | Planned | Final figures and tables, report, presentation video, and a verified repository workflow |
 

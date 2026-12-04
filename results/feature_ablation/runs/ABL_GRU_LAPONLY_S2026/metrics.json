@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.3933329600759147,
+  "rmse_seconds": 0.7465577963836777,
+  "r2": 0.9945809246750082,
+  "n_samples": 15031,
+  "experiment_id": "ABL_GRU_LAPONLY_S2026",
+  "epochs_completed": 46,
+  "best_epoch": 36,
+  "stop_reason": "patience",
+  "training_time_seconds": 16.257862400001613,
+  "inference_time_seconds": 0.02423850000195671,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_GRU_LAPONLY_S2026\\best.pt"
+}

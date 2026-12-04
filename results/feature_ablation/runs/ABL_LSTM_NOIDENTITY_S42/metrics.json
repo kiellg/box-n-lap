@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.3985724244306467,
+  "rmse_seconds": 0.748631428248986,
+  "r2": 0.9945507789221848,
+  "n_samples": 15031,
+  "experiment_id": "ABL_LSTM_NOIDENTITY_S42",
+  "epochs_completed": 38,
+  "best_epoch": 28,
+  "stop_reason": "patience",
+  "training_time_seconds": 14.559391499984486,
+  "inference_time_seconds": 0.025410399997781496,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_LSTM_NOIDENTITY_S42\\best.pt"
+}

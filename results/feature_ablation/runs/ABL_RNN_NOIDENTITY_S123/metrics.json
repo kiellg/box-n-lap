@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4005212268118707,
+  "rmse_seconds": 0.754187350138635,
+  "r2": 0.9944695966762904,
+  "n_samples": 15031,
+  "experiment_id": "ABL_RNN_NOIDENTITY_S123",
+  "epochs_completed": 45,
+  "best_epoch": 35,
+  "stop_reason": "patience",
+  "training_time_seconds": 15.683990400022594,
+  "inference_time_seconds": 0.02690910000092117,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_RNN_NOIDENTITY_S123\\best.pt"
+}

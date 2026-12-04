@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.3954622121015852,
+  "rmse_seconds": 0.7452451336541902,
+  "r2": 0.9945999644989231,
+  "n_samples": 15031,
+  "experiment_id": "ABL_LSTM_NOIDENTITY_S2026",
+  "epochs_completed": 62,
+  "best_epoch": 52,
+  "stop_reason": "patience",
+  "training_time_seconds": 23.228022499984945,
+  "inference_time_seconds": 0.028091799998946954,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_LSTM_NOIDENTITY_S2026\\best.pt"
+}

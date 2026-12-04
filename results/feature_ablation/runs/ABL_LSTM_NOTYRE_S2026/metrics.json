@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.41545961106401896,
+  "rmse_seconds": 0.7927830958406387,
+  "r2": 0.9938890732224828,
+  "n_samples": 15031,
+  "experiment_id": "ABL_LSTM_NOTYRE_S2026",
+  "epochs_completed": 11,
+  "best_epoch": 1,
+  "stop_reason": "patience",
+  "training_time_seconds": 4.735912200005259,
+  "inference_time_seconds": 0.02788220000365982,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_LSTM_NOTYRE_S2026\\best.pt"
+}

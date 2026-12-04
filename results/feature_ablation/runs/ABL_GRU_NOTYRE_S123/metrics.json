@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4089058148560413,
+  "rmse_seconds": 0.771679709537659,
+  "r2": 0.9942100811136685,
+  "n_samples": 15031,
+  "experiment_id": "ABL_GRU_NOTYRE_S123",
+  "epochs_completed": 21,
+  "best_epoch": 11,
+  "stop_reason": "patience",
+  "training_time_seconds": 7.179562999983318,
+  "inference_time_seconds": 0.028068999999959487,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_GRU_NOTYRE_S123\\best.pt"
+}

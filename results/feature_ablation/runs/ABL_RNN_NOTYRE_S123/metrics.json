@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4085988656592292,
+  "rmse_seconds": 0.7665129603029432,
+  "r2": 0.9942873538761713,
+  "n_samples": 15031,
+  "experiment_id": "ABL_RNN_NOTYRE_S123",
+  "epochs_completed": 23,
+  "best_epoch": 13,
+  "stop_reason": "patience",
+  "training_time_seconds": 8.259276299984776,
+  "inference_time_seconds": 0.026044799997180235,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_RNN_NOTYRE_S123\\best.pt"
+}

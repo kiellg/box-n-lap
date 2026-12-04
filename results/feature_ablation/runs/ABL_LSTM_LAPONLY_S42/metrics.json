@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.39302022111456997,
+  "rmse_seconds": 0.7433091869233581,
+  "r2": 0.9946279837425938,
+  "n_samples": 15031,
+  "experiment_id": "ABL_LSTM_LAPONLY_S42",
+  "epochs_completed": 39,
+  "best_epoch": 29,
+  "stop_reason": "patience",
+  "training_time_seconds": 15.111835599993356,
+  "inference_time_seconds": 0.022630999999819323,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_LSTM_LAPONLY_S42\\best.pt"
+}

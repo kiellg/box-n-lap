@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.5321424706105413,
+  "rmse_seconds": 0.8917906931278109,
+  "r2": 0.9922674241517206,
+  "n_samples": 15031,
+  "experiment_id": "DL01",
+  "epochs_completed": 27,
+  "best_epoch": 17,
+  "stop_reason": "patience",
+  "training_time_seconds": 9.036356099990371,
+  "inference_time_seconds": 0.02382260000013048,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\deep_learning\\DL01\\best.pt"
+}

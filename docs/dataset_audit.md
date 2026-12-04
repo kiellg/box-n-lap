@@ -1,4 +1,4 @@
-# Box N' Lap dataset feasibility audit
+# Box n' Lap dataset feasibility audit
 
 Use the event-level Parquets as the sole data source for next-lap forecasting. They contain 98,956 lap records from 90 Grands Prix, with usable consecutive sequences in all three planned splits. The pit records support investigating a simplified simulation if multi-lap validation supports the rollout. Outcomes for alternative stop laps are unobserved.
 
@@ -93,7 +93,7 @@ Define the forecast cutoff at the end of lap `t` and predict `LapTime` on lap `t
 | `RaceProgress` | All 89,980 values match `LapNumber / max(LapNumber)` within the corresponding season and event in the consolidated table. That maximum uses the finished race and the publisher's filtering. Use `LapNumber` or a race distance known at the cutoff. |
 | `HasPitIn`, `HasPitOut`, `EventKey` | Both pit flags are constant zero in the consolidated file. The event files provide actual pit timestamps for auditing stop activity. Use the season-event identity for grouping and splitting. |
 | `IsSafetyCar`, `IsVSC`, `TrackStatus` | In the 104,140 event rows, the two labels exactly match the presence of codes `4` and `6` in `TrackStatus`. In the 35-column export, the labels disagree with those tests on 621 and 243 rows. The release describes alignment to race-control messages, but the local documentation does not explain the disagreement or establish the label's availability at lap end. Use completed-lap track status for observable context and hold the publisher's labels out of model inputs. |
-| `Risk_SafetyCar`, `Risk_SafetyCar_cal`, and risk-window CSVs | These are outputs of the publisher's classification workflow. The documentation provides no point-in-time guarantee or fold provenance for these row scores relative to Box N' Lap's seasons. Exclude them from all forecasting inputs. |
+| `Risk_SafetyCar`, `Risk_SafetyCar_cal`, and risk-window CSVs | These are outputs of the publisher's classification workflow. The documentation provides no point-in-time guarantee or fold provenance for these row scores relative to Box n' Lap's seasons. Exclude them from all forecasting inputs. |
 | Future SC/VSC targets | The release description discusses forward-looking safety-car targets. No explicit future-horizon SC/VSC column is present in the three Parquet schemas. Any future-window label created later belongs on the outcome side of a risk experiment. [Mendeley Data release](https://data.mendeley.com/datasets/djr8rnjtjp/1) |
 
 ## Pit-stop simulation feasibility

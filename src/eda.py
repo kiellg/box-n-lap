@@ -1,4 +1,4 @@
-"""Create Box N' Lap figures and summary statistics from the training split."""
+"""Create Box n' Lap figures and summary statistics from the training split."""
 
 from pathlib import Path
 from tempfile import TemporaryDirectory

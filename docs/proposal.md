@@ -1,4 +1,4 @@
-# Box N' Lap: A Comparative Study of Recurrent Neural Networks for Formula 1 Race Pace Forecasting
+# Box n' Lap: A Comparative Study of Recurrent Neural Networks for Formula 1 Race Pace Forecasting
 
 Instructor-approved self-defined project for CMPE 401 at UBC, due December 13, 2026.
 

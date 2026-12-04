@@ -1,4 +1,4 @@
-# Box N' Lap preprocessing and EDA
+# Box n' Lap preprocessing and EDA
 
 ## Inputs and validation
 

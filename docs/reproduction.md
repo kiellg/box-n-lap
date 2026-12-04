@@ -1,4 +1,4 @@
-# Reproduction
+# Box n' Lap reproduction
 
 ## Installation
 
@@ -138,7 +138,8 @@ Place the ZIP in `artifacts/` from the local copy or the repository's supplement
 ~~~powershell
 Get-FileHash -Algorithm SHA256 artifacts/box-n-lap-experimental-artifacts.zip
 python experiments/restore_artifacts.py
-python experiments/restore_artifacts.py --restore .
+$boxLapRestored = Join-Path ([System.IO.Path]::GetTempPath()) ('box-n-lap-artifacts-' + [guid]::NewGuid().ToString('N'))
+python experiments/restore_artifacts.py --restore "$boxLapRestored"
 ~~~
 
 On macOS or Linux, use `shasum -a 256 artifacts/box-n-lap-experimental-artifacts.zip` and `python3 experiments/restore_artifacts.py`.

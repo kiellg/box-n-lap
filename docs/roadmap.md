@@ -1,6 +1,6 @@
-# Box N' Lap development roadmap
+# Box n' Lap development roadmap
 
-The instructor approved the self-defined CMPE 401 project, *Box N' Lap: A Comparative Study of Recurrent Neural Networks for Formula 1 Race Pace Forecasting*. The course deadline is December 13, 2026.
+The instructor approved the self-defined CMPE 401 project, *Box n' Lap: A Comparative Study of Recurrent Neural Networks for Formula 1 Race Pace Forecasting*. The course deadline is December 13, 2026.
 
 ## Milestones
 

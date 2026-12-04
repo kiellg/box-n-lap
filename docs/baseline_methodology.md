@@ -1,4 +1,4 @@
-# Box N' Lap sequence dataset and baselines
+# Box n' Lap sequence dataset and baselines
 
 ## Sequence construction
 

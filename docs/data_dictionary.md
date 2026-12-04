@@ -1,4 +1,4 @@
-# Box N' Lap data dictionary
+# Box n' Lap data dictionary
 
 ## Mendeley source
 

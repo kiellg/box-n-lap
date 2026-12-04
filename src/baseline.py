@@ -1,4 +1,4 @@
-"""Fit Box N' Lap baselines on 2022-2023 and score the 2024 validation split."""
+"""Fit Box n' Lap baselines on 2022-2023 and score the 2024 validation split."""
 
 import argparse
 import csv

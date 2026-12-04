@@ -1,4 +1,4 @@
-"""Validate and prepare Mendeley event-level lap data for Box N' Lap."""
+"""Validate and prepare Mendeley event-level lap data for Box n' Lap."""
 
 import argparse
 import json

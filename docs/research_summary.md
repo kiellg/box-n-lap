@@ -1,6 +1,6 @@
-# Box N' Lap research summary
+# Box n' Lap research summary
 
-Box N' Lap compares one-step Formula 1 lap-time forecasts on a clean-pace cohort. All model development used 2022–2023 for training and 2024 for validation. The 2025 test season was scored after model selection was frozen. The experiment ledger contains 90 unique neural training runs across the architecture, seed, sequence-length, capacity, and feature studies. The final evaluation used 30 frozen checkpoints and three reference baselines. [Experiment ledger](../experiments/experiment_log.csv) · [Frozen evaluation protocol](final_evaluation_protocol.md)
+Box n' Lap compares one-step Formula 1 lap-time forecasts on a clean-pace cohort. All model development used 2022–2023 for training and 2024 for validation. The 2025 test season was scored after model selection was frozen. The experiment ledger contains 90 unique neural training runs across the architecture, seed, sequence-length, capacity, and feature studies. The final evaluation used 30 frozen checkpoints and three reference baselines. [Experiment ledger](../experiments/experiment_log.csv) · [Frozen evaluation protocol](final_evaluation_protocol.md)
 
 ## Architecture and seed stability on 2024 validation
 

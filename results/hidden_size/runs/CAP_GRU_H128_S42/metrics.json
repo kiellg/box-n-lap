@@ -9,5 +9,5 @@
   "stop_reason": "patience",
   "training_time_seconds": 8.326129700020829,
   "inference_time_seconds": 0.026499599996895995,
-  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\hidden_size\\runs\\CAP_GRU_H128_S42\\best.pt"
+  "checkpoint_path": "results/hidden_size/runs/CAP_GRU_H128_S42/best.pt"
 }

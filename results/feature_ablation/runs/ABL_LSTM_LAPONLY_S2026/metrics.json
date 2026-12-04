@@ -9,5 +9,5 @@
   "stop_reason": "patience",
   "training_time_seconds": 18.847500100033358,
   "inference_time_seconds": 0.030074700000113808,
-  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_LSTM_LAPONLY_S2026\\best.pt"
+  "checkpoint_path": "results/feature_ablation/runs/ABL_LSTM_LAPONLY_S2026/best.pt"
 }

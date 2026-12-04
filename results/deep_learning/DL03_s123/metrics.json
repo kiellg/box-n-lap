@@ -9,5 +9,5 @@
   "stop_reason": "patience",
   "training_time_seconds": 9.647163400011777,
   "inference_time_seconds": 0.028531999996630475,
-  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\deep_learning\\DL03_s123\\best.pt"
+  "checkpoint_path": "results/deep_learning/DL03_s123/best.pt"
 }

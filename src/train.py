@@ -10,7 +10,6 @@ from pathlib import PureWindowsPath
 from time import perf_counter
 
 import numpy as np
-import pandas as pd
 import torch
 from torch import nn
 from tqdm import tqdm
@@ -28,6 +27,7 @@ from .hidden_size_study import reference_id, verify_capacity_variant
 from .feature_ablation import ABLATION_RUNS, RESULTS_DIR as ABLATION_RESULTS_DIR
 from .feature_ablation import expected_run as expected_ablation_run
 from .feature_ablation import feature_selection, select_features, verify_ablation_variant
+from .preprocess import ROOT
 from .recurrent_evaluation import TargetTransform, Validation, race_metrics, synchronize, validation_rows
 from .sequence_length_data import RESULTS_DIR as LENGTH_RESULTS_DIR
 from .sequence_length_data import SEQUENCE_RUNS, expected_run, load_common_length
@@ -194,7 +194,8 @@ def finish_experiment(directory, state, model, validation):
         "epochs_completed": state["epoch"], "best_epoch": best["epoch"],
         "stop_reason": ("patience" if state["early_stopping_counter"] >= config["patience"] else "epoch_budget"),
         "training_time_seconds": sum(row["epoch_seconds"] for row in state["history"]),
-        "inference_time_seconds": inference_seconds, "checkpoint_path": str(path),
+        "inference_time_seconds": inference_seconds,
+        "checkpoint_path": path.relative_to(ROOT).as_posix() if path.is_relative_to(ROOT) else path.as_posix(),
     }
     predictions = validation_rows(data.target_ids, data.y, predicted)
     save_frame(directory / "validation_predictions.csv", predictions)

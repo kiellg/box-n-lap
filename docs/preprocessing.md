@@ -2,7 +2,7 @@
 
 ## Inputs and validation
 
-The sole input is the FastF1-derived event-level Parquet dataset by Tanvinur Rahman Siam, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. The download and extraction commands are in the README. The dataset audit records release coverage and provenance. [README](../README.md) · [Dataset audit](dataset_audit.md) · [Mendeley version 1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
+The sole input is the FastF1-derived event-level Parquet dataset by Tanvinur Rahman Siam, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. The reproduction guide has download and extraction commands. The dataset audit records release coverage and provenance. [Reproduction guide](reproduction.md#b-download-the-dataset-and-reproduce-preprocessing) · [Dataset audit](dataset_audit.md) · [Mendeley version 1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
 
 `src/preprocess.py` searches the configured root recursively for `datasets/year=*/event=*_session=R.parquet`. It checks required column types, filename and row event identity, the season folder and session, and one event file per season and event. It excludes the known pre-season labels and checks the remaining Grand Prix counts by season against the audited release. That snapshot omits Miami 2023 and Spain 2025. The loader only opens matching event Parquets.
 

@@ -51,9 +51,9 @@ From the repository root in PowerShell, audit and verify the frozen artifacts wi
 .\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
 ```
 
-The audit's `--freeze` option creates the manifest when absent. The supplied frozen manifest is the evaluation input. Checkpoints and processed arrays are ignored local project artifacts and must be available at their frozen paths.
+The audit's `--freeze` option creates a manifest when absent in an independent training workspace. The supplied frozen manifest is the evaluation input. The selected checkpoints and exact preprocessing metadata are prepared for Git distribution at their frozen paths. Sequence arrays and other checkpoints remain local. [Reproduction guide](reproduction.md#c-restore-and-verify-the-exact-frozen-models)
 
-This is the command to authorize the real held-out evaluation in Phase 8B.
+Phase 8B completed the held-out evaluation. Use this command only in a separate reproduction workspace for a new evaluation of the same frozen artifacts. [Saved test results](../results/final_test/configuration_summary.csv)
 
 ```powershell
 .\.venv\Scripts\python.exe -u -m src.evaluate_final --confirm-test-evaluation --device cuda:0

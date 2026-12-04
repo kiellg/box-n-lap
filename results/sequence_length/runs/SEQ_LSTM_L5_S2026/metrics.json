@@ -9,5 +9,5 @@
   "stop_reason": "patience",
   "training_time_seconds": 3.6939047999840113,
   "inference_time_seconds": 0.019374399998923764,
-  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\sequence_length\\runs\\SEQ_LSTM_L5_S2026\\best.pt"
+  "checkpoint_path": "results/sequence_length/runs/SEQ_LSTM_L5_S2026/best.pt"
 }

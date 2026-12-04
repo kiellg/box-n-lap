@@ -24,12 +24,12 @@ if __package__:
     from .dataset import (
         PROCESSED_DIR, add_sequence_arguments, check_split_years, load_sequence_split, sequence_directory, sequence_lengths,
     )
-    from .preprocess import LAP_KEY, ROOT
+    from .preprocess import ROOT
 else:
     from dataset import (
         PROCESSED_DIR, add_sequence_arguments, check_split_years, load_sequence_split, sequence_directory, sequence_lengths,
     )
-    from preprocess import LAP_KEY, ROOT
+    from preprocess import ROOT
 
 
 MODELS = {"persistence": "Persistence", "moving_average": "Moving average", "linear_regression": "Linear regression"}

@@ -9,5 +9,5 @@
   "stop_reason": "patience",
   "training_time_seconds": 4.93294620000961,
   "inference_time_seconds": 0.03894540000328561,
-  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\hidden_size\\runs\\CAP_LSTM_H32_S42\\best.pt"
+  "checkpoint_path": "results/hidden_size/runs/CAP_LSTM_H32_S42/best.pt"
 }

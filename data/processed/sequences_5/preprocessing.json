@@ -1,0 +1,209 @@
+{
+  "sequence_length": 5,
+  "target_history_length": 5,
+  "target_unit": "seconds",
+  "splits": {
+    "train": {
+      "X_shape": [
+        22790,
+        5,
+        67
+      ],
+      "y_shape": [
+        22790
+      ]
+    },
+    "validation": {
+      "X_shape": [
+        15031,
+        5,
+        67
+      ],
+      "y_shape": [
+        15031
+      ]
+    },
+    "test": {
+      "X_shape": [
+        14162,
+        5,
+        67
+      ],
+      "y_shape": [
+        14162
+      ]
+    }
+  },
+  "feature_names": [
+    "LapTime",
+    "LapNumber",
+    "TyreLife",
+    "Stint",
+    "Position",
+    "Driver_ALB",
+    "Driver_ALO",
+    "Driver_BOT",
+    "Driver_DEV",
+    "Driver_GAS",
+    "Driver_HAM",
+    "Driver_HUL",
+    "Driver_LAT",
+    "Driver_LAW",
+    "Driver_LEC",
+    "Driver_MAG",
+    "Driver_MSC",
+    "Driver_NOR",
+    "Driver_OCO",
+    "Driver_PER",
+    "Driver_PIA",
+    "Driver_RIC",
+    "Driver_RUS",
+    "Driver_SAI",
+    "Driver_SAR",
+    "Driver_STR",
+    "Driver_TSU",
+    "Driver_VER",
+    "Driver_VET",
+    "Driver_ZHO",
+    "Team_Alfa Romeo",
+    "Team_AlphaTauri",
+    "Team_Alpine",
+    "Team_Aston Martin",
+    "Team_Ferrari",
+    "Team_Haas F1 Team",
+    "Team_McLaren",
+    "Team_Mercedes",
+    "Team_Red Bull Racing",
+    "Team_Williams",
+    "EventName_Abu Dhabi Grand Prix",
+    "EventName_Australian Grand Prix",
+    "EventName_Austrian Grand Prix",
+    "EventName_Azerbaijan Grand Prix",
+    "EventName_Bahrain Grand Prix",
+    "EventName_Belgian Grand Prix",
+    "EventName_British Grand Prix",
+    "EventName_Canadian Grand Prix",
+    "EventName_Dutch Grand Prix",
+    "EventName_Emilia Romagna Grand Prix",
+    "EventName_French Grand Prix",
+    "EventName_Hungarian Grand Prix",
+    "EventName_Italian Grand Prix",
+    "EventName_Japanese Grand Prix",
+    "EventName_Las Vegas Grand Prix",
+    "EventName_Mexico City Grand Prix",
+    "EventName_Miami Grand Prix",
+    "EventName_Monaco Grand Prix",
+    "EventName_Qatar Grand Prix",
+    "EventName_Saudi Arabian Grand Prix",
+    "EventName_Singapore Grand Prix",
+    "EventName_Spanish Grand Prix",
+    "EventName_São Paulo Grand Prix",
+    "EventName_United States Grand Prix",
+    "Compound_HARD",
+    "Compound_MEDIUM",
+    "Compound_SOFT"
+  ],
+  "dropped_features": [
+    "TrackStatus"
+  ],
+  "fit_history_rows": 31330,
+  "numeric": {
+    "LapTime": {
+      "median": 86.75399999999999,
+      "mean": 88.78183459942547,
+      "scale": 11.204327269450877
+    },
+    "LapNumber": {
+      "median": 30.0,
+      "mean": 30.92023619533993,
+      "scale": 17.04661721054247
+    },
+    "TyreLife": {
+      "median": 12.0,
+      "mean": 14.216565592084264,
+      "scale": 8.980287669561525
+    },
+    "Stint": {
+      "median": 2.0,
+      "mean": 2.19042451324609,
+      "scale": 0.9730148893575007
+    },
+    "Position": {
+      "median": 10.0,
+      "mean": 9.632141717203957,
+      "scale": 5.3519759090647
+    }
+  },
+  "categories": {
+    "Driver": [
+      "ALB",
+      "ALO",
+      "BOT",
+      "DEV",
+      "GAS",
+      "HAM",
+      "HUL",
+      "LAT",
+      "LAW",
+      "LEC",
+      "MAG",
+      "MSC",
+      "NOR",
+      "OCO",
+      "PER",
+      "PIA",
+      "RIC",
+      "RUS",
+      "SAI",
+      "SAR",
+      "STR",
+      "TSU",
+      "VER",
+      "VET",
+      "ZHO"
+    ],
+    "Team": [
+      "Alfa Romeo",
+      "AlphaTauri",
+      "Alpine",
+      "Aston Martin",
+      "Ferrari",
+      "Haas F1 Team",
+      "McLaren",
+      "Mercedes",
+      "Red Bull Racing",
+      "Williams"
+    ],
+    "EventName": [
+      "Abu Dhabi Grand Prix",
+      "Australian Grand Prix",
+      "Austrian Grand Prix",
+      "Azerbaijan Grand Prix",
+      "Bahrain Grand Prix",
+      "Belgian Grand Prix",
+      "British Grand Prix",
+      "Canadian Grand Prix",
+      "Dutch Grand Prix",
+      "Emilia Romagna Grand Prix",
+      "French Grand Prix",
+      "Hungarian Grand Prix",
+      "Italian Grand Prix",
+      "Japanese Grand Prix",
+      "Las Vegas Grand Prix",
+      "Mexico City Grand Prix",
+      "Miami Grand Prix",
+      "Monaco Grand Prix",
+      "Qatar Grand Prix",
+      "Saudi Arabian Grand Prix",
+      "Singapore Grand Prix",
+      "Spanish Grand Prix",
+      "São Paulo Grand Prix",
+      "United States Grand Prix"
+    ],
+    "Compound": [
+      "HARD",
+      "MEDIUM",
+      "SOFT"
+    ]
+  }
+}

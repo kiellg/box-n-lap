@@ -1,0 +1,4 @@
+# Preserve the exact bytes used by the final evaluation hashes.
+/experiments/final_evaluation_manifest.json -text
+/data/processed/sequences_5/preprocessing.json -text
+/results/**/best.pt -text

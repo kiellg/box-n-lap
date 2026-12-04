@@ -9,5 +9,5 @@
   "stop_reason": "patience",
   "training_time_seconds": 6.980581399991934,
   "inference_time_seconds": 0.024647800004458986,
-  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\feature_ablation\\runs\\ABL_GRU_NOTYRE_S42\\best.pt"
+  "checkpoint_path": "results/feature_ablation/runs/ABL_GRU_NOTYRE_S42/best.pt"
 }

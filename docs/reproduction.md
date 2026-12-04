@@ -30,7 +30,7 @@ Read the [research summary](research_summary.md), [test configuration metrics](.
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ~~~
 
-The verifier reads the frozen metadata and loads the checkpoints in weights-only mode on CPU. It leaves the test arrays unopened. To run `.\.venv\Scripts\python.exe -m src.audit_validation`, first restore the [supplement](#supplementary-archive) and prepare the original five-lap and common ten-lap training and validation inputs. The audit cross-checks all 90 completed runs and needs their detailed records and best checkpoints.
+The verifier reads the frozen metadata and loads the checkpoints in weights-only mode on CPU. It leaves the test arrays unopened. To run `.\.venv\Scripts\python.exe -m src.audit_validation`, first restore the per-lap validation predictions and additional best checkpoints and prepare the original five-lap and common ten-lap training and validation inputs. The audit cross-checks all 90 completed runs using their saved configs, metrics, histories, predictions, and best checkpoints. [Supplementary archive](#supplementary-archive)
 
 ## Data preparation
 
@@ -56,7 +56,7 @@ The general sequence and baseline commands accept 3, 5, and 10 inputs. The lengt
 
 ## Scratch workspace
 
-From the published checkout, create a separate source-only workspace without the archived runs or final outputs. Install the reference environment in that directory and prepare the dataset there. Keep `$boxLapPublished` as the path back to the published checkout.
+Export the source into a separate workspace for reproducing training or evaluation. Install the reference environment and prepare the dataset there. Keep `$boxLapPublished` as the path back to the published checkout.
 
 ~~~powershell
 $boxLapPublished = (Get-Location).Path
@@ -99,7 +99,7 @@ Authorize scoring only in the isolated workspace, with its own output directorie
 
 ### Independently train the experiments
 
-Start with a fresh scratch workspace and prepared data. Initialize the local ledger from the published header. The original baseline, smoke, and full-study commands are below. Individual run commands and phase notes are available after restoring the supplement. Interrupted training commands accept `--resume`. Independently trained checkpoint hashes may differ even with matching seeds.
+Start with a fresh scratch workspace and prepared data. Initialize the local ledger from the published header. The study notes provide individual run commands. Interrupted training commands accept `--resume`. Independently trained checkpoint hashes may differ even with matching seeds. [Recurrent models](deep_learning_methodology.md) · [Seeds](reproducibility.md) · [Sequence length](sequence_length_experiments.md) · [Hidden size](hidden_size_experiments.md) · [Feature ablation](feature_ablation.md)
 
 ~~~powershell
 Get-Content -LiteralPath (Join-Path $boxLapPublished 'experiments/experiment_log.csv') -TotalCount 1 |
@@ -131,9 +131,9 @@ Use `src.audit_validation --freeze` only to create a separate manifest for indep
 
 ## Supplementary archive
 
-`artifacts/box-n-lap-experimental-artifacts.zip` contains **563 files** plus `inventory.json`. It preserves the bytes and original relative paths of detailed predictions, run configurations, metrics, learning curves, additional figures and notes, and 60 other best checkpoints needed for the full audit. The inventory records byte size, SHA256, and whether each file was Git-tracked when packaged. Prepared arrays and optimizer resume states stay local. The ZIP is **58,893,484 bytes** with SHA256 `47cea2413e1165448ef462eab4cefb522525f0df0b5a78f7e83f0b1ceed4fd01`.
+`artifacts/box-n-lap-experimental-artifacts.zip` contains **563 files** plus `inventory.json`. It includes all **93 per-lap prediction CSVs** and the 60 additional best checkpoints needed for the full validation audit. It also contains copies of retained documentation, figures, run configurations, metrics, training histories, and aggregate tables. The inventory records original paths, byte sizes, SHA256 digests, and Git tracking status when packaged. The ZIP is **58,893,484 bytes** with SHA256 `47cea2413e1165448ef462eab4cefb522525f0df0b5a78f7e83f0b1ceed4fd01`.
 
-Place the ZIP in `artifacts/` from the local copy or the repository's supplementary Release asset once published. The verifier checks every member against its inventory. Restoration recreates the original paths, skips byte-identical files, and refuses conflicting files. Use `--restore .` from the repository root to restore locally, or provide an empty directory to inspect the contents separately. After restoring and preparing data, `src.audit_validation` and the validation comparison scripts can read their original paths. To regenerate comparison outputs, use a scratch workspace so the published tables and figures stay intact.
+Place the ZIP in `artifacts/` from the local copy or the repository's supplementary Release asset once published. The verifier checks every member against its inventory. Restoration recreates the original paths, skips byte-identical files, and refuses conflicting files. Use `--restore .` from the repository root when the existing archived files match byte for byte. If Git changed line endings or a retained file has been edited, restore to an empty directory and copy the missing prediction CSVs and best checkpoints to their original relative paths. After restoring and preparing data, `src.audit_validation` and the validation comparison scripts can read those files. Use a scratch workspace to regenerate comparison outputs.
 
 ~~~powershell
 Get-FileHash -Algorithm SHA256 artifacts/box-n-lap-experimental-artifacts.zip
@@ -145,22 +145,29 @@ On macOS or Linux, use `shasum -a 256 artifacts/box-n-lap-experimental-artifacts
 
 ### Manual publication and untracking
 
-1. Verify the local ZIP against the SHA256 above. Copy it to independent storage and verify the copied SHA256, or publish it and verify a fresh download before staging the removals.
-2. In GitHub, open **Releases**, choose **Draft a new release**, and select or create a tag for the research snapshot. Attach `box-n-lap-experimental-artifacts.zip` and its `.sha256` file from `artifacts/`. Include the SHA256 and the restoration link in the release notes. Review, then publish manually. [GitHub release instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
-3. After the archive has been safely backed up or published and verified, generate the exact 503-path list from the ZIP. Review the dry run before staging. The real command stages removals from Git while preserving the local files.
+For optional manual publication, attach the ZIP and its `.sha256` file to a GitHub Release. Include the digest and the restoration link in the release notes. Verify a fresh download against the documented digest. [GitHub release instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+
+To apply this cleanup to a checkout that still tracks the predictions, first verify the ZIP against the SHA256 above. Copy it to independent storage and check the copy against the same digest. The cleanup list contains 90 model validation CSVs, two baseline validation CSVs, and one held-out test CSV. Filter `--list-tracked` to those paths because it prints the full historical list. Review the dry run before staging.
 
 ~~~powershell
-$boxLapUntrack = python experiments/restore_artifacts.py --list-tracked
+$boxLapArchived = python experiments/restore_artifacts.py --list-tracked
 if ($LASTEXITCODE -ne 0) { throw 'Supplement verification failed' }
+$boxLapUntrack = @($boxLapArchived | Where-Object {
+    $_ -cmatch '^results/.+/validation_predictions\.csv$' -or
+    $_ -cin @('results/baseline_predictions_validation.csv', 'results/final_test/test_predictions.csv')
+})
+if ($boxLapUntrack.Count -ne 93 -or @($boxLapUntrack | Sort-Object -Unique).Count -ne 93) {
+    throw 'Expected exactly 93 unique per-lap prediction CSVs'
+}
 $boxLapUntrack | Set-Content -Encoding ascii artifacts/box-n-lap-untrack.txt
 git --literal-pathspecs rm --cached --dry-run --pathspec-from-file=artifacts/box-n-lap-untrack.txt
-# After reviewing the dry run and verifying the independent archive copy
-git --literal-pathspecs rm --cached --pathspec-from-file=artifacts/box-n-lap-untrack.txt
-git diff --cached --stat
-git diff --check
-git status --short
 ~~~
 
-The exact path list includes 93 prediction CSVs, 351 detailed per-run files (including 81 learning curves), one aggregate epoch table, 39 figures, ten historical documents, and nine placeholders. The 15 retained figures, nine representative curves, numeric summary tables, and frozen artifacts are outside this list. Restoring the supplement keeps that evidence inspectable without adding it back to Git.
+After verifying the independent copy and reviewing the paths, stage the removals and inspect the index. `--cached` preserves the local files.
 
-Untracking reduces the size of the current checkout. Older commits still retain their original files.
+~~~powershell
+git --literal-pathspecs rm --cached --pathspec-from-file=artifacts/box-n-lap-untrack.txt
+git diff --cached --name-only --diff-filter=D
+~~~
+
+Git retains all documentation, all 54 figures, all tracked training histories and run metadata, aggregate and summary outputs, and the 30 frozen best checkpoints. A fresh checkout after the cleanup uses less disk space. Older commits still contain the prediction files.

@@ -33,59 +33,10 @@ Thumbs.db
 /results/**/run.sqlite*
 /results/deep_learning_smoke/
 
-# Detailed research artifacts in the verified supplementary archive
+# Per-lap predictions in the supplementary archive
 /results/**/validation_predictions.csv
 /results/baseline_predictions_validation.csv
 /results/final_test/test_predictions.csv
-/results/**/validation_mae_by_race.csv
-/results/deep_learning/*/config.json
-/results/deep_learning/*/metrics.json
-/results/deep_learning/*/history.csv
-/results/*/runs/*/config.json
-/results/*/runs/*/metrics.json
-/results/*/runs/*/history.csv
-/results/feature_ablation/epoch_history.csv
-
-# Representative training histories
-!/results/deep_learning/DL01/history.csv
-!/results/deep_learning/DL02/history.csv
-!/results/deep_learning/DL03/history.csv
-!/results/deep_learning/DL04/history.csv
-!/results/deep_learning/DL05/history.csv
-!/results/deep_learning/DL06/history.csv
-!/results/feature_ablation/runs/ABL_RNN_LAPONLY_S42/history.csv
-!/results/feature_ablation/runs/ABL_LSTM_LAPONLY_S42/history.csv
-!/results/feature_ablation/runs/ABL_GRU_LAPONLY_S42/history.csv
-
-# Retained figures
-/figures/**/*.png
-!/figures/eda/missingness_and_filtering.png
-!/figures/feature_ablation/correction_magnitude.png
-!/figures/feature_ablation/mean_mae_by_feature_set.png
-!/figures/feature_ablation/predicted_and_actual_change_distributions.png
-!/figures/final_test/accuracy_vs_complexity.png
-!/figures/final_test/direct_vs_residual.png
-!/figures/final_test/example_lap_progression.png
-!/figures/final_test/full_vs_laponly.png
-!/figures/final_test/paired_race_bootstrap.png
-!/figures/final_test/test_model_comparison.png
-!/figures/final_test/validation_vs_test.png
-!/figures/hidden_size/mae_vs_hidden_size.png
-!/figures/hidden_size/mae_vs_parameters.png
-!/figures/reproducibility/mean_mae_seed_sd.png
-!/figures/sequence_length/mae_vs_sequence_length.png
-
-# Historical notes in the supplementary archive
-/docs/baseline_methodology.md
-/docs/data_dictionary.md
-/docs/dataset_audit.md
-/docs/deep_learning_methodology.md
-/docs/feature_ablation.md
-/docs/hidden_size_experiments.md
-/docs/proposal.md
-/docs/reproducibility.md
-/docs/roadmap.md
-/docs/sequence_length_experiments.md
 
 # Frozen best checkpoints listed in the final evaluation manifest
 !/results/deep_learning/DL01/best.pt

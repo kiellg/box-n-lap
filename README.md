@@ -132,7 +132,7 @@ Add `--smoke --epochs 2` to any of the six commands below to check its configura
 
 ## Full training commands for Phase 5B
 
-Run these commands individually from the repository root after Phase 5B is authorized. They use the same prepared training and validation arrays and a maximum of 100 epochs. Their progress and epoch summaries stream to the terminal.
+These commands produced the six archived seed 42 runs. They use the same prepared training and validation arrays and a maximum of 100 epochs. Their progress and epoch summaries stream to the terminal.
 
 ```powershell
 .\.venv\Scripts\python.exe -u -m src.train --experiment-id DL01 --architecture rnn  --prediction-mode direct   --device cuda
@@ -153,9 +153,32 @@ After all six full runs finish, create the comparison tables and 300 DPI figures
 
 The comparison checks that all nine models share the same validation targets. It writes tables under `results/deep_learning/` and figures under `figures/deep_learning/`. [Training and evaluation methodology](docs/deep_learning_methodology.md)
 
+## Phase 6A reproducibility and model stability
+
+Verify the archived seed 42 outputs and preview the twelve-run plan from the repository root in PowerShell.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_seeds --verify-seed42
+.\.venv\Scripts\python.exe -m src.compare_seeds --plan
+```
+
+To start the additional training manually, run `.\experiments\run_seeds.ps1`. It skips verified completed runs and resumes runs with a latest checkpoint. For an individual run, for example DL01 with seed 123, use the corresponding command below. [All twelve individual commands](docs/reproducibility.md#individual-training-commands)
+
+```powershell
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL01_s123 --architecture rnn --prediction-mode direct --seed 123 --device cuda:0
+```
+
+After all 18 runs are complete, generate the seed summaries, paired race bootstrap intervals, and six 300 DPI figures.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_seeds
+```
+
+Outputs go to `results/reproducibility/` and `figures/reproducibility/`. [Statistical methodology and outputs](docs/reproducibility.md)
+
 ## Project status
 
-The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5A implemented and verified the recurrent workflow with offline tests and bounded GPU smoke runs. The six full training runs await Phase 5B approval. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
+The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5 completed the six seed 42 model runs. Phase 6A verified the archived runs and prepared the stability analysis. The twelve additional runs are pending manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

@@ -1,7 +1,6 @@
 """Compare the six completed recurrent runs and three existing 2024 baselines."""
 
 import argparse
-import json
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -13,11 +12,7 @@ from .dataset import PROCESSED_DIR, load_sequence_split, sequence_directory
 from .preprocess import LAP_KEY, ROOT
 from .recurrent_evaluation import align_validation, race_metrics, validation_rows
 from .recurrent_plots import make_figures
-from .training_artifacts import EXPERIMENTS, RESULTS_DIR, save_frame
-
-
-def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+from .training_artifacts import EXPERIMENTS, RESULTS_DIR, read_completed_history, read_json, save_frame
 
 
 def collect_comparison(run_dir, baseline_dir, reference, sequence_length=5, target_history_length=5):
@@ -58,16 +53,9 @@ def collect_comparison(run_dir, baseline_dir, reference, sequence_length=5, targ
             raise ValueError(f"{case} differs in shared settings or sequence data")
         controlled_config = current
 
-        history = pd.read_csv(directory / "history.csv")
         epochs = metrics["epochs_completed"]
         best_epoch = metrics["best_epoch"]
-        if (not epochs or epochs > config["epochs"] or history["epoch"].tolist() != list(range(1, epochs + 1))
-                or not 1 <= best_epoch <= epochs
-                or history.loc[history["validation_mae_seconds"].idxmin(), "epoch"] != best_epoch
-                or config["validation_samples"] != len(reference) or metrics["n_samples"] != len(reference)
-                or not (epochs == config["epochs"] or history["early_stopping_counter"].iloc[-1] >= config["patience"])):
-            raise ValueError(f"{case} has inconsistent or incomplete training history")
-        histories[case] = history
+        histories[case] = read_completed_history(directory, config, metrics, len(reference))
         add_case(case, pd.read_csv(directory / "validation_predictions.csv"), architecture, mode,
                  config["parameter_count"], metrics["training_time_seconds"], metrics["inference_time_seconds"],
                  best_epoch=best_epoch, epochs_completed=epochs, device=config["device_name"])

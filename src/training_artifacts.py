@@ -20,10 +20,41 @@ EXPERIMENTS = {
     "DL01": ("rnn", "direct"), "DL02": ("lstm", "direct"), "DL03": ("gru", "direct"),
     "DL04": ("rnn", "residual"), "DL05": ("lstm", "residual"), "DL06": ("gru", "residual"),
 }
+STUDY_SEEDS = (42, 123, 2026)
+SEED_RUNS = {f"{case}_s{seed}": (case, seed) for seed in STUDY_SEEDS[1:] for case in EXPERIMENTS}
 RESULTS_DIR = ROOT / "results" / "deep_learning"
 SMOKE_DIR = ROOT / "results" / "deep_learning_smoke"
 LOG_PATH = ROOT / "experiments" / "experiment_log.csv"
 LOG_LOCK = PROCESSED_DIR / "baseline_output_lock.sqlite"
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def verify_seed_variant(config, original, experiment_id):
+    case, seed = SEED_RUNS[experiment_id]
+    if original.get("experiment_id") != case or original.get("seed") != STUDY_SEEDS[0]:
+        raise ValueError(f"{experiment_id} requires archived seed 42 configuration {case}")
+    expected = {**original, "experiment_id": experiment_id, "seed": seed}
+    different = sorted(key for key in expected.keys() | config.keys()
+                       if key not in config or key not in expected or config[key] != expected[key])
+    if different:
+        raise ValueError(f"{experiment_id} differs from its seed 42 configuration in: {', '.join(different)}")
+
+
+def read_completed_history(directory, config, metrics, target_count):
+    history = pd.read_csv(directory / "history.csv")
+    epochs = metrics["epochs_completed"]
+    best = metrics["best_epoch"]
+    mae = history["validation_mae_seconds"]
+    if (not isinstance(epochs, int) or not 1 <= epochs <= config["epochs"]
+            or history["epoch"].tolist() != list(range(1, epochs + 1))
+            or not np.isfinite(mae).all() or history.loc[mae.idxmin(), "epoch"] != best
+            or config["validation_samples"] != target_count or metrics["n_samples"] != target_count
+            or not (epochs == config["epochs"] or history["early_stopping_counter"].iloc[-1] >= config["patience"])):
+        raise ValueError(f"{directory.name} has inconsistent or incomplete training history")
+    return history
 
 
 @contextmanager

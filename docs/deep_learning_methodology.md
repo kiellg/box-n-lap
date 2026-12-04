@@ -33,7 +33,7 @@ All six runs use the same 22,790 training targets from 2022-2023 and 15,031 vali
 
 Direct prediction learns the next lap time. Residual prediction learns the difference between that time and the driver's last completed lap time. Each mode standardizes its target using the population mean and standard deviation of the selected training targets. A constant training target uses scale 1. Predictions are converted back to seconds, and residual predictions are added to the last completed lap time from the original `lap_time_history` array. The forward pass takes completed-lap features only.
 
-The model uses float32 inputs and minimizes Huber loss with delta 1 in standardized target units. Training shuffles examples each epoch. Validation runs in evaluation mode without gradients. The earliest epoch at the lowest validation MAE is selected, and ten consecutive epochs without improvement trigger early stopping under the default settings. Final validation metrics and predictions are recomputed from the best checkpoint. Huber losses are meaningful within a given target scale. Compare direct and residual forecasts using seconds-based metrics.
+The model uses float32 inputs and minimizes Huber loss with delta 1 in standardized target units. Training shuffles examples each epoch. Validation runs in evaluation mode without gradients. The earliest epoch at the lowest validation MAE is selected, and ten consecutive epochs without improvement trigger early stopping under the default settings. Final validation metrics and predictions are recomputed from the best checkpoint. Separate target standardization makes the effective Huber transition in seconds about 10.996 s for direct prediction and 0.665 s for residual prediction. Compare the two modes using seconds-based evaluation metrics. [Reproducibility methodology](reproducibility.md)
 
 The run seeds Python, NumPy, and PyTorch, and disables cuDNN benchmarking. Identical seeds and restored RNG states help reproduce a run on the same setup. Exact results can still vary with hardware, device, library versions, and nondeterministic CUDA operations. [PyTorch reproducibility notes](https://docs.pytorch.org/docs/2.11/notes/randomness.html)
 
@@ -47,7 +47,7 @@ CUDA is synchronized around timed work. Training duration sums completed epoch t
 
 ## Validation findings and smoke timing
 
-The existing full-cohort validation MAEs are 0.415417 s for persistence, 0.449215 s for moving average, and 0.432181 s for linear regression. Full recurrent validation findings are pending Phase 5B. [Baseline results](baseline_methodology.md#validation-and-outputs)
+The existing full-cohort validation MAEs are 0.415417 s for persistence, 0.449215 s for moving average, and 0.432181 s for linear regression. Phase 5B completed the six seed 42 runs. The lowest seed 42 MAE was 0.410698 s for the residual RNN. [Baseline results](baseline_methodology.md#validation-and-outputs) · [Phase 5 metrics](../results/deep_learning/comparison_metrics.csv)
 
 Each Phase 5A smoke run used the same seeded subsets of 2,048 training and 1,024 validation targets for two epochs. The elapsed column sums the two measured epochs. The measured throughput uses epoch 2 training time, after the first epoch initialized the CUDA kernels. The full-epoch estimate scales epoch 2 training and validation time from 16 and 8 batches to 179 and 118 batches, respectively. It excludes startup and I/O and is sensitive to the short measurement window.
 

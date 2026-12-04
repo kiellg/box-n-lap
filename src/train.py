@@ -26,8 +26,9 @@ from .dataset import (
 )
 from .recurrent_evaluation import TargetTransform, Validation, race_metrics, synchronize, validation_rows
 from .training_artifacts import (
-    EXPERIMENTS, RESULTS_DIR, SMOKE_DIR, capture_rng, export_epoch, load_checkpoint, output_lock,
-    record_experiment, restore_rng, save_checkpoint, save_frame, save_json, seed_randomness,
+    EXPERIMENTS, RESULTS_DIR, SEED_RUNS, SMOKE_DIR, capture_rng, export_epoch, load_checkpoint, output_lock,
+    read_json, record_experiment, restore_rng, save_checkpoint, save_frame, save_json, seed_randomness,
+    verify_seed_variant,
 )
 
 
@@ -63,6 +64,14 @@ class TrainConfig:
             identifier != canonical or EXPERIMENTS[canonical] != (self.architecture, self.prediction_mode)
         ):
             raise ValueError(f"Use {canonical} for its assigned architecture and mode {EXPERIMENTS[canonical]}")
+        seed_identifier = canonical.replace("_S", "_s")
+        if seed_identifier in SEED_RUNS:
+            case, seed = SEED_RUNS[seed_identifier]
+            architecture, mode = EXPERIMENTS[case]
+            if (identifier, self.architecture, self.prediction_mode, self.seed) != (
+                seed_identifier, architecture, mode, seed
+            ):
+                raise ValueError(f"Use {seed_identifier} with {architecture}, {mode}, and seed {seed}")
         if self.architecture not in ARCHITECTURES or self.prediction_mode not in ("direct", "residual"):
             raise ValueError("Unknown architecture or prediction mode")
         if min(self.hidden_size, self.num_layers, self.batch_size, self.epochs, self.patience) < 1:
@@ -123,6 +132,9 @@ def train_epoch(model, optimizer, loss_function, X, y, device, batch_size, descr
 
 def start_or_resume(directory, config, transform, model, optimizer, device, resume):
     path = directory / "latest.pt"
+    if (config["experiment_id"] in SEED_RUNS and not config["smoke"]
+            and (directory / "metrics.json").is_file()):
+        raise ValueError(f"Experiment already completed in {directory}")
     if resume:
         if not path.is_file():
             raise ValueError(f"No checkpoint to resume in {directory}")
@@ -211,6 +223,9 @@ def run_experiment(options, train, validation, feature_names, directory, resume=
         "train_digest": split_digest(train), "validation_digest": split_digest(validation),
         "optimizer": "Adam", "loss": "Huber", "huber_delta": 1.0,
     }
+    if not options.smoke and options.experiment_id in SEED_RUNS:
+        original, _ = SEED_RUNS[options.experiment_id]
+        verify_seed_variant(config, read_json(directory.parent / original / "config.json"), options.experiment_id)
     transform = TargetTransform.fit(options.prediction_mode, train)
     evaluator = Validation(validation, transform, device, options.batch_size)
     X = torch.as_tensor(train.X, dtype=torch.float32, device=device)

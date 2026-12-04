@@ -55,7 +55,7 @@ python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
 ```
 
-Install PyTorch separately when the modeling phase begins.
+Install the CUDA build of PyTorch separately for the recurrent workflow and the full offline test suite. If the environment already passes the CUDA check, reuse it. [Verified setup](docs/deep_learning_methodology.md#environment)
 
 ## Dataset
 
@@ -119,9 +119,43 @@ Five historical laps is the default. The sequence command fits imputation, scali
 
 Both commands accept `--sequence-length 3`, `5`, or `10`. To compare lengths on common targets, pass `--target-history-length 10` to both commands for each length. This requires each target to have ten eligible preceding laps. Output CSVs and figures reflect the latest run. The experiment log keeps one entry per model, sequence length, and target-history requirement. See the [baseline methodology](docs/baseline_methodology.md) for features, scores, and output definitions.
 
+## Phase 5A verification
+
+From the repository root, run the offline suite and a bounded GPU smoke check with the existing sequence arrays.
+
+```powershell
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL01 --architecture rnn --prediction-mode direct --device cuda --epochs 2 --smoke
+```
+
+Add `--smoke --epochs 2` to any of the six commands below to check its configuration. Smoke runs use at most 2,048 training and 1,024 validation examples and write to `results/deep_learning_smoke/`. Each experiment ID has its own directory. Use a distinct ID for a new smoke run, or append `--resume` to the original command to recover an interrupted one.
+
+## Full training commands for Phase 5B
+
+Run these commands individually from the repository root after Phase 5B is authorized. They use the same prepared training and validation arrays and a maximum of 100 epochs. Their progress and epoch summaries stream to the terminal.
+
+```powershell
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL01 --architecture rnn  --prediction-mode direct   --device cuda
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL02 --architecture lstm --prediction-mode direct   --device cuda
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL03 --architecture gru  --prediction-mode direct   --device cuda
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL04 --architecture rnn  --prediction-mode residual --device cuda
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL05 --architecture lstm --prediction-mode residual --device cuda
+.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL06 --architecture gru  --prediction-mode residual --device cuda
+```
+
+To resume, repeat the interrupted command with `--resume`. To run all six sequentially in a fresh results directory, use `.\experiments\run_recurrent.ps1`. It stops at the first failed or interrupted experiment.
+
+After all six full runs finish, create the comparison tables and 300 DPI figures.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_recurrent
+```
+
+The comparison checks that all nine models share the same validation targets. It writes tables under `results/deep_learning/` and figures under `figures/deep_learning/`. [Training and evaluation methodology](docs/deep_learning_methodology.md)
+
 ## Project status
 
-The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. The recurrent architecture comparison is the next milestone. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
+The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5A implemented and verified the recurrent workflow with offline tests and bounded GPU smoke runs. The six full training runs await Phase 5B approval. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

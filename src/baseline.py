@@ -111,11 +111,6 @@ def evaluate_baselines(train, validation, sequence_length, target_history_length
 
 
 def update_experiment_log(path, metrics):
-    with path.open(encoding="utf-8", newline="") as stream:
-        reader = csv.DictReader(stream)
-        fields = reader.fieldnames
-        previous = list(reader)
-
     updates = {}
     for row in metrics.itertuples(index=False):
         experiment_id = f"baseline_{row.model}_{row.sequence_length}_targets_{row.target_history_length}"
@@ -126,6 +121,16 @@ def update_experiment_log(path, metrics):
             "notes": (f"Train 2022-2023, validation 2024, target history {row.target_history_length}, "
                       f"{row.n_samples} targets, inference {row.inference_time_seconds:.6g} s"),
         }
+    write_experiment_rows(path, updates)
+
+
+def write_experiment_rows(path, updates):
+    """Replace matching rows and retain columns used by other experiment types."""
+    with path.open(encoding="utf-8", newline="") as stream:
+        reader = csv.DictReader(stream)
+        fields = reader.fieldnames
+        previous = list(reader)
+    fields = list(dict.fromkeys([*fields, *(field for row in updates.values() for field in row)]))
     with TemporaryDirectory(dir=path.parent) as staging_dir:
         staged = Path(staging_dir) / path.name
         with staged.open("w", encoding="utf-8", newline="") as stream:

@@ -25,6 +25,9 @@ from .dataset import (
 from .hidden_size_study import CAPACITY_RUNS, RESULTS_DIR as CAPACITY_RESULTS_DIR
 from .hidden_size_study import expected_run as expected_capacity_run
 from .hidden_size_study import reference_id, verify_capacity_variant
+from .feature_ablation import ABLATION_RUNS, RESULTS_DIR as ABLATION_RESULTS_DIR
+from .feature_ablation import expected_run as expected_ablation_run
+from .feature_ablation import feature_selection, select_features, verify_ablation_variant
 from .recurrent_evaluation import TargetTransform, Validation, race_metrics, synchronize, validation_rows
 from .sequence_length_data import RESULTS_DIR as LENGTH_RESULTS_DIR
 from .sequence_length_data import SEQUENCE_RUNS, expected_run, load_common_length
@@ -83,9 +86,10 @@ class TrainConfig:
         if not 0 <= self.seed < 2**32 or (self.smoke and self.epochs > 2):
             raise ValueError("Seed must be an unsigned 32-bit integer and smoke tests can use at most two epochs")
         length, cohort = sequence_lengths(self.sequence_length, self.target_history_length)
-        if canonical.startswith(("SEQ_", "CAP_")):
-            is_capacity = canonical.startswith("CAP_")
-            expected = expected_capacity_run(identifier) if is_capacity else expected_run(identifier)
+        study_prefix = canonical.split("_", 1)[0]
+        study_configs = {"SEQ": expected_run, "CAP": expected_capacity_run, "ABL": expected_ablation_run}
+        if "_" in canonical and study_prefix in study_configs:
+            expected = study_configs[study_prefix](identifier)
             actual = {**asdict(self), "target_history_length": cohort}
             excluded = {"device", "epochs", "smoke"} if self.smoke else {"device"}
             different = [key for key in actual if key in expected and key not in excluded and actual[key] != expected[key]]
@@ -138,7 +142,7 @@ def train_epoch(model, optimizer, loss_function, X, y, device, batch_size, descr
 def start_or_resume(directory, config, transform, model, optimizer, device, resume):
     path = directory / "latest.pt"
     if ((config["experiment_id"] in SEED_RUNS or config["experiment_id"] in SEQUENCE_RUNS
-         or config["experiment_id"] in CAPACITY_RUNS)
+         or config["experiment_id"] in CAPACITY_RUNS or config["experiment_id"] in ABLATION_RUNS)
             and not config["smoke"]
             and (directory / "metrics.json").is_file()):
         raise ValueError(f"Experiment already completed in {directory}")
@@ -206,6 +210,16 @@ def finish_experiment(directory, state, model, validation):
 def run_experiment(options, train, validation, feature_names, directory, resume=False):
     length, cohort = options.validate()
     device = resolve_device(options.device)
+    feature_config = {}
+    if options.experiment_id in ABLATION_RUNS:
+        _, feature_set, _ = ABLATION_RUNS[options.experiment_id]
+        selection = feature_selection(feature_names, feature_set)
+        feature_config = {"feature_selection": selection, "source_feature_names": feature_names,
+                          "source_train_digest": split_digest(train),
+                          "source_validation_digest": split_digest(validation)}
+        train = select_features(train, feature_names, selection)
+        validation = select_features(validation, feature_names, selection)
+        feature_names = selection["selected_features"]
     if (options.experiment_id in SEQUENCE_RUNS and not options.smoke
             and str(device) != expected_run(options.experiment_id)["device"]):
         raise ValueError("Sequence-length experiments require cuda:0")
@@ -224,6 +238,7 @@ def run_experiment(options, train, validation, feature_names, directory, resume=
     optimizer = torch.optim.Adam(model.parameters(), lr=options.learning_rate)
     loss_function = nn.HuberLoss(delta=1.0)
     config = {
+        **feature_config,
         **asdict(options), "target_history_length": cohort, "input_size": input_size, "device": str(device),
         "device_name": torch.cuda.get_device_name(device) if device.type == "cuda" else "CPU",
         "python_version": sys.version.split()[0], "torch_version": str(torch.__version__),
@@ -240,6 +255,10 @@ def run_experiment(options, train, validation, feature_names, directory, resume=
         original = reference_id(options.architecture, options.seed)
         archived = read_json(RESULTS_DIR / original / "config.json")
         verify_capacity_variant(config, archived, options.experiment_id, config["parameter_count"])
+    if not options.smoke and options.experiment_id in ABLATION_RUNS:
+        archived = read_json(RESULTS_DIR / reference_id(options.architecture, options.seed) / "config.json")
+        fingerprints = {key: config[key] for key in ("train_digest", "validation_digest")}
+        verify_ablation_variant(config, archived, options.experiment_id, selection, fingerprints, config["parameter_count"])
     transform = TargetTransform.fit(options.prediction_mode, train)
     evaluator = Validation(validation, transform, device, options.batch_size)
     X = torch.as_tensor(train.X, dtype=torch.float32, device=device)
@@ -328,6 +347,8 @@ def main(argv=None):
             train, validation = load_baseline_splits(PROCESSED_DIR, length, cohort)
             metadata = json.loads((directory / "preprocessing.json").read_text(encoding="utf-8"))
             root = CAPACITY_RESULTS_DIR / "runs" if options.experiment_id in CAPACITY_RUNS else RESULTS_DIR
+            if options.experiment_id in ABLATION_RUNS:
+                root = ABLATION_RESULTS_DIR / "runs"
         if args.smoke:
             root = SMOKE_DIR
         run_experiment(options, train, validation, metadata["feature_names"], root / options.experiment_id, resume)

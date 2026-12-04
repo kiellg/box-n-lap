@@ -213,9 +213,26 @@ Start new runs manually with `.\experiments\run_hidden_sizes.ps1`. The runner sk
 
 Results and 300 DPI figures go to `results/hidden_size/` and `figures/hidden_size/`. [Design, parameter counts, and individual training commands](docs/hidden_size_experiments.md)
 
+## Phase 7 feature ablation
+
+Compare residual RNN, LSTM, and GRU with four input sets on the original five-lap cohort. The study reuses nine full-feature runs and schedules 27 new ablations. Preview the plan and inspect the archived residual diagnostics from the repository root.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_feature_ablation --plan
+.\.venv\Scripts\python.exe -m src.compare_feature_ablation --diagnose-archives
+```
+
+Start training manually with `.\experiments\run_feature_ablation.ps1`. The runner resumes interrupted runs and skips verified completed runs. After all 27 new runs finish, generate the comparison tables, diagnostics, and seven 300 DPI figures.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_feature_ablation
+```
+
+Results and figures go to `results/feature_ablation/` and `figures/feature_ablation/`. [Feature definitions, diagnostics, and individual training commands](docs/feature_ablation.md)
+
 ## Project status
 
-The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5 completed the six seed 42 runs, Phase 6A completed the three-seed comparisons, and Phase 6B completed the common-cohort sequence-length study. Phase 6C verified nine archived capacity references and prepared eighteen new runs for manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
+The instructor approved the project. The data pipeline, 2024 baselines, architecture comparison, seed stability study, sequence-length study, and capacity study are complete. Phase 7 verified the nine full-feature references and prepared 27 ablations for manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

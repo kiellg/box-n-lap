@@ -32,6 +32,7 @@ class StudyData:
     persistence_errors: np.ndarray
     settings: dict
     transforms: dict
+    persistence_predictions: np.ndarray | None = None
 
 
 @dataclass
@@ -39,10 +40,12 @@ class CompletedRun:
     config: dict
     metrics: dict
     absolute_errors: np.ndarray
+    predictions: np.ndarray | None = None
+    history: pd.DataFrame | None = None
 
 
-def load_study_data(processed_dir, baseline_dir):
-    train, validation = load_baseline_splits(processed_dir, 5, 5)
+def load_study_data(processed_dir, baseline_dir, splits=None):
+    train, validation = splits if splits is not None else load_baseline_splits(processed_dir, 5, 5)
     features = read_json(sequence_directory(processed_dir, 5, 5) / "preprocessing.json")["feature_names"]
     reference = validation.target_ids.assign(**{ACTUAL: validation.y})
     rows = pd.read_csv(baseline_dir / "baseline_predictions_validation.csv")
@@ -58,7 +61,8 @@ def load_study_data(processed_dir, baseline_dir):
         "validation_digest": split_digest(validation),
     }
     transforms = {mode: vars(TargetTransform.fit(mode, train)) for mode in ("direct", "residual")}
-    return StudyData(reference, np.abs(persistence[PREDICTED].to_numpy() - validation.y), settings, transforms)
+    predictions = persistence[PREDICTED].to_numpy()
+    return StudyData(reference, np.abs(predictions - validation.y), settings, transforms, predictions)
 
 
 def read_completed_run(directory, study):
@@ -96,7 +100,7 @@ def read_completed_run(directory, study):
                 raise ValueError("Best checkpoint differs from the configuration, best epoch, or target transform")
     except (OSError, ValueError, RuntimeError, KeyError, TypeError, UnpicklingError) as error:
         raise ValueError(f"{experiment_id}: {error}") from error
-    return CompletedRun(config, {**metrics, **scores}, np.abs(predicted - actual))
+    return CompletedRun(config, {**metrics, **scores}, np.abs(predicted - actual), predicted, history)
 
 
 def verify_seed42(run_dir, study, cases=EXPERIMENTS):

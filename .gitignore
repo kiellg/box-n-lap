@@ -243,3 +243,4 @@ fastf1_http_cache.sqlite*
 /results/deep_learning_smoke/
 /results/sequence_length/runs/*/run.sqlite*
 /results/hidden_size/runs/*/run.sqlite*
+/results/feature_ablation/runs/*/run.sqlite*

@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.43226685258048764,
+  "rmse_seconds": 0.8460362506935012,
+  "r2": 0.9926104713521395,
+  "n_samples": 10127,
+  "experiment_id": "SEQ_RNN_L3_S2026",
+  "epochs_completed": 26,
+  "best_epoch": 16,
+  "stop_reason": "patience",
+  "training_time_seconds": 5.8424304999934975,
+  "inference_time_seconds": 0.035877100002835505,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\sequence_length\\runs\\SEQ_RNN_L3_S2026\\best.pt"
+}

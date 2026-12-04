@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.44040262595774865,
+  "rmse_seconds": 0.8748521422176199,
+  "r2": 0.9920985260533505,
+  "n_samples": 10127,
+  "experiment_id": "SEQ_LSTM_L5_S2026",
+  "epochs_completed": 14,
+  "best_epoch": 4,
+  "stop_reason": "patience",
+  "training_time_seconds": 3.6939047999840113,
+  "inference_time_seconds": 0.019374399998923764,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\sequence_length\\runs\\SEQ_LSTM_L5_S2026\\best.pt"
+}

@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4406862516962711,
+  "rmse_seconds": 0.8750764258431094,
+  "r2": 0.9920944741723492,
+  "n_samples": 10127,
+  "experiment_id": "SEQ_LSTM_L3_S42",
+  "epochs_completed": 13,
+  "best_epoch": 3,
+  "stop_reason": "patience",
+  "training_time_seconds": 3.4328676000077394,
+  "inference_time_seconds": 0.021497599998838268,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\sequence_length\\runs\\SEQ_LSTM_L3_S42\\best.pt"
+}

@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4333239941997531,
+  "rmse_seconds": 0.8559110847834708,
+  "r2": 0.9924369652640503,
+  "n_samples": 10127,
+  "experiment_id": "SEQ_GRU_L5_S2026",
+  "epochs_completed": 24,
+  "best_epoch": 14,
+  "stop_reason": "patience",
+  "training_time_seconds": 5.7406609000390745,
+  "inference_time_seconds": 0.01606059999903664,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\sequence_length\\runs\\SEQ_GRU_L5_S2026\\best.pt"
+}

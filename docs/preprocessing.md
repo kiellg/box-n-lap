@@ -2,7 +2,7 @@
 
 ## Inputs and validation
 
-The sole input is the FastF1-derived event-level Parquet dataset by Tanvinur Rahman Siam, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. The reproduction guide has download and extraction commands. The dataset audit records release coverage and provenance. [Reproduction guide](reproduction.md#b-download-the-dataset-and-reproduce-preprocessing) · [Dataset audit](dataset_audit.md) · [Mendeley version 1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
+The sole input is the FastF1-derived event-level Parquet dataset by Tanvinur Rahman Siam, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. Event files retain pit timing and lap order. The publisher's consolidated export filters inaccurate laps and can introduce gaps in a driver's lap numbering. [Download and extraction](reproduction.md#data-preparation) · [Mendeley version 1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
 
 `src/preprocess.py` searches the configured root recursively for `datasets/year=*/event=*_session=R.parquet`. It checks required column types, filename and row event identity, the season folder and session, and one event file per season and event. It excludes the known pre-season labels and checks the remaining Grand Prix counts by season against the audited release. That snapshot omits Miami 2023 and Spain 2025. The loader only opens matching event Parquets.
 
@@ -10,7 +10,7 @@ The pipeline rejects missing or duplicate lap keys, nonpositive or fractional la
 
 ## Canonical table and eligibility
 
-The pipeline sorts by `(Year, EventName, Driver, LapNumber)`. It maps empty strings and the case-insensitive placeholders `nan`, `none`, `null`, and `<na>` in `Compound` to missing values. Other source values are retained. Available tyre information requires a compound and finite, positive whole numbers for `TyreLife` and `Stint`. The [data dictionary](data_dictionary.md) defines the per-lap flags.
+The pipeline sorts by `(Year, EventName, Driver, LapNumber)`. It maps empty strings and the case-insensitive placeholders `nan`, `none`, `null`, and `<na>` in `Compound` to missing values. `TyreLife` is the age of the set in laps and includes prior use when the source records it. Available tyre information requires a compound and finite, positive whole numbers for `TyreLife` and `Stint`.
 
 The clean-pace benchmark requires every lap in a history and its target to meet these conditions.
 
@@ -27,7 +27,7 @@ Predict `LapTime` on lap `t+1` at the end of lap `t`. Use only these fields from
 
 `LapTime`, `LapNumber`, `Driver`, `Team`, `EventName`, `Compound`, `TyreLife`, `Stint`, `Position`, `TrackStatus`.
 
-Weather fields including `Rainfall` are omitted because the weather observation timestamps are unavailable. Omit the published safety-car labels, risk scores, race progress, and data from the target lap, including sectors, final position, actual pit activity, and tyre state. Retained source columns and derived eligibility fields serve auditing and sampling. No model matrices, race-distance estimates, scalers, or encoders are generated in this phase.
+The event Parquets attach weather without the original observation timestamps. The feature set excludes weather, published safety-car labels, risk scores, race progress, and target-lap measurements. Those exclusions keep information known after the cutoff out of the forecast.
 
 `TrackStatus` is constant in this benchmark because all completed histories consist of clear-track laps. An ablation of track-state information would require a cohort that includes variation in the historical track states.
 
@@ -46,15 +46,4 @@ Weather fields including `Rainfall` are omitted because the weather observation 
 
 Window counts include one next-lap target after the indicated history. `results/preprocessing_summary.json` records the source inventory, counts, and feature list. Filter-reason counts overlap because one lap can fail several rules. Use 2024 for tuning and keep 2025 for final evaluation.
 
-`src/eda.py` reads only `train.parquet` and checks that it contains the two training seasons. It writes `results/eda_summary.json` and six 300 DPI PNG files under `figures/eda/`.
-
-| Figure | Content |
-| --- | --- |
-| `lap_records_by_season_event.png` | Record counts by season and event |
-| `lap_time_distributions.png` | Positive timed laps and clean-pace laps on the same axes. The figure reports counts outside the displayed central 99% of the unfiltered timing distribution. |
-| `tyre_compounds.png` | Compound frequencies, including unknown labels |
-| `tyre_age_vs_lap_pace.png` | Median clean lap time by compound and age, separately for Bahrain, the British Grand Prix, and Hungary. Each point uses at least 10 laps. |
-| `driver_lap_progression.png` | Max Verstappen's 2023 Bahrain laps with compounds and recorded pit entry and exit laps |
-| `missingness_and_filtering.png` | Missing pace fields and overlapping clean-pace exclusions |
-
-The tyre-age plots describe associations within circuits. Fuel load, traffic, strategy, and changing conditions can affect both lap time and observed tyre age. Use the plots for exploration and avoid causal claims about degradation.
+`src/eda.py` uses only the training Parquet. The supplementary archive carries the full dataset audit, field dictionary, and six exploration figures. The retained figure shows missing values and overlapping clean-pace exclusions. [Training EDA summary](../results/eda_summary.json) · [Missingness and filtering](../figures/eda/missingness_and_filtering.png) · [Restore the supplement](reproduction.md#supplementary-archive)

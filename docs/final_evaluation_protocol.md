@@ -1,62 +1,39 @@
-# Frozen final evaluation protocol
+# Methods and frozen evaluation
 
-## Validation audit and findings
+## Models and training
 
-The audit verified 90 distinct completed neural runs. These comprise 18 original architecture and seed runs, 27 common-cohort sequence-length runs, 18 additional capacity runs, and 27 additional feature ablations. It checked each run's configuration, cohort, saved history, validation prediction keys and observed values, scores, best checkpoint, and experiment-log entry. The record is consistent with training on 2022-2023 and scoring and selection on 2024. This is an audit of the repository and saved artifacts.
+The vanilla RNN uses a tanh state update, the LSTM uses gated cell memory, and the GRU uses reset and update gates. Each model reads a batch-first sequence and predicts from its last recurrent output through a scalar linear head. Full-feature input uses 67 columns after fitting the feature transform on training histories and dropping constants. Persistence uses the last completed lap, moving average uses the mean of the history, and linear regression uses the flattened encoded history. [Dataset and cutoff rules](preprocessing.md)
 
-Earlier preprocessing prepared the original 2025 split and its sequence arrays using transformations fitted on training histories. The preprocessing metadata records the reserved shape of `(14162, 5, 67)`. Preparing those arrays is distinct from using them to fit models, select configurations, or calculate performance. Phase 8A read the metadata and the training and validation arrays. It left the 2025 arrays unopened. [Existing sequence preparation methodology](baseline_methodology.md)
+Direct prediction targets lap time. Residual prediction targets the difference from the last completed lap. Each target is standardized with its training mean and population standard deviation. Decoding reverses that transform, and residual decoding adds back the raw last-lap time. The standardized Huber delta of 1 corresponds to about 10.996 s for the original direct target and 0.665 s for the original residual target.
 
-| Selected configuration or reference | Mean validation MAE (s) |
-| --- | ---: |
-| LSTM LAPONLY H64 | 0.393687 |
-| GRU LAPONLY H64 | 0.393941 |
-| RNN LAPONLY H64 | 0.398214 |
-| GRU FULL residual H128 | 0.406833 |
-| Persistence | 0.415417 |
+The controlled runs used one recurrent layer, width 64 unless varied, no dropout, batch size 128, Adam with learning rate 0.001, a 100-epoch budget, and patience of 10 on validation MAE. Tied best scores keep the earlier epoch. Input windows are shuffled during training. The seeds are 42, 123, and 2026. The validation run ledger ties predictions, histories, and metrics to their experiment IDs. [Ledger](../experiments/experiment_log.csv)
 
-All three lap-only architectures beat persistence across all three seeds on 2024. For LSTM LAPONLY, the paired validation MAE difference against persistence was -0.021730 s with a 95% race bootstrap interval of [-0.030050, -0.010691] s. The LAPONLY and NOIDENTITY intervals were below zero against persistence and their corresponding full-feature configurations. All NOTYRE intervals against both references included zero. These are exploratory, pointwise validation intervals after repeated use of the same season. The 0.000254 s point-estimate gap between lap-only LSTM and GRU does not establish an architecture ordering. [Phase 7 bootstrap results](../results/feature_ablation/paired_race_bootstrap.csv)
+| Study | Controlled change | New runs |
+| --- | --- | ---: |
+| Architecture and seeds | Three architectures × direct/residual × three seeds on the original five-lap cohort | 18 |
+| Sequence length | Three architectures × 3, 5, or 10 inputs × three seeds, with ten eligible prior laps for all targets | 27 |
+| Capacity | Three architectures × widths 32 or 128 × three seeds, compared with the existing width-64 runs | 18 |
+| Features | Three architectures × NOTYRE, NOIDENTITY, or LAPONLY × three seeds, compared with the existing FULL runs | 27 |
 
-In Phase 7, LSTM's mean absolute correction rose from 0.02765 s with full features to 0.15666 s with lap times only. Mean correlation with actual lap changes rose from 0.003 to 0.345. Its median best epoch moved from 1 to 37. These are differences in observed predictions and learning curves. Removing features also changes parameter counts. The validation observations provide no causal attribution or direct evidence about gradient magnitudes. [Phase 7 residual diagnostics](../results/feature_ablation/residual_diagnostics_summary.csv)
+The length study fits a common transform on eligible ten-lap training histories, then slices the last 3 or 5 encoded laps for the shorter inputs. The feature study slices the original encoded arrays without refitting. NOTYRE drops `TyreLife` and compound indicators, NOIDENTITY drops driver, team, and event indicators, and LAPONLY keeps the encoded lap time. Those sets have 63, 8, and 1 inputs, respectively. Stint and lap number remain possible tyre proxies in NOTYRE. [Validation results and limitations](research_summary.md)
 
 ## Frozen selection
 
-The manifest contains 30 existing best checkpoints across ten configurations, with seeds 42, 123, and 2026 for every configuration. Checkpoint selection within each run used its existing best validation epoch. The protocol retains all three seeds.
+The 2025 comparison uses the original five-lap cohort. LSTM LAPONLY H64 was selected on 2024 and is the primary contrast against persistence. The 30 model files preserve each configuration's three seeds and each seed's best validation epoch. [Frozen manifest](../experiments/final_evaluation_manifest.json)
 
 | Group | Configurations | Checkpoints |
 | --- | --- | ---: |
-| Full-feature direct, H64 | RNN, LSTM, GRU | 9 |
-| Full-feature residual, H64 | RNN, LSTM, GRU | 9 |
-| Lap-only residual, H64 | RNN, LSTM, GRU | 9 |
-| Full-feature residual, H128 | GRU | 3 |
+| Full-feature direct H64 | RNN, LSTM, GRU | 9 |
+| Full-feature residual H64 | RNN, LSTM, GRU | 9 |
+| Lap-only residual H64 | RNN, LSTM, GRU | 9 |
+| Full-feature residual H128 | GRU | 3 |
 
-Persistence, moving average, and linear regression are the three reference baselines. Every neural checkpoint uses the original five-lap cohort with 22,790 training and 15,031 validation targets. The ten-lap common target cohort belongs to the sequence-length study and has different eligible targets. The primary configuration is LSTM LAPONLY H64 because it had the lowest mean MAE in the original validation cohort. Its primary contrast is against persistence. Lap-only GRU and RNN are secondary architecture comparisons. GRU FULL H128 represents the best observed full-feature capacity configuration. [Frozen manifest](../experiments/final_evaluation_manifest.json)
+## Held-out evaluation and uncertainty
 
-## Held-out evaluation
+The evaluator checks checkpoint and preprocessing hashes and training fingerprints. It opens 2025 data only with explicit authorization. All models score the same target keys and observed times. The evaluator fits the linear reference once using only the original 2022–2023 arrays. The finished evaluation records the manifest hash, test sequence fingerprint, inference environment, and primary comparison. [Evaluation provenance](../results/final_test/evaluation.json)
 
-The script checks the locked design, preprocessing metadata hash, checkpoint SHA256 hashes, and checkpoint configurations before opening test arrays. It validates the training sequence fingerprint and uses the already transformed 2025 data in the original feature order. LAPONLY selects encoded `LapTime` by name. Target transforms come from the checkpoints. Residual models add their decoded corrections to raw last-completed-lap times. The baselines use the same target keys and observed lap times. The linear reference is refitted once using only the original 2022-2023 arrays, since the baseline workflow saved predictions and metrics rather than a fitted estimator.
+MAE, RMSE, and R² are computed per seed, and neural summaries average the seed metrics. Per-race and per-driver MAE average absolute errors over seeds at each target. Inference timing excludes feature preparation and target decoding. Neural batches are synchronized around the timed work, and baselines run on CPU.
 
-Report MAE, RMSE, and R² per seed, configuration means and sample standard deviations for those metrics, validation versus test MAE, percentage improvement over test persistence, and the number of seeds beating test persistence. The neural summaries average individual seed metrics. Per-race and per-driver MAE average the individual seed absolute errors at each lap. Baselines have a single deterministic score. Neural inference timing measures synchronized batched forward passes on the selected device and excludes feature preparation and conversion to seconds. Baseline prediction calls are timed on CPU. Comparisons of timing reflect hardware and implementation differences.
+The paired bootstrap draws whole Grands Prix with replacement, using 10,000 replicates and seed 401. At each lap, the comparison subtracts the reference absolute error from the model's mean absolute error over seeds. Replicates pool laps in the sampled races, including repeated races. Negative differences favor the model. The 95% percentile intervals hold the fitted models fixed. Seed SD instead measures variability across training runs on the same laps. The validation analyses and secondary held-out contrasts are exploratory and unadjusted for multiple comparisons.
 
-The bootstrap uses 10,000 paired whole-race draws with seed 401. Compute each model's mean absolute error across seeds at each target, subtract persistence's error on that lap, and calculate lap-weighted differences on resampled races. Negative differences favor the model. Report a pointwise 95% interval for the primary contrast. The remaining contrasts against persistence are secondary and unadjusted for multiplicity. The small number of race clusters, possible dependence across races, and conditioning on clean-pace eligibility limit inference. The bootstrap holds the trained checkpoints fixed. Variation across seeds is reported separately.
-
-**No hyperparameter tuning or changes to the frozen primary comparison will occur after observing 2025 results.** This evaluation assesses the fixed configurations on the reserved season.
-
-## Reproduction
-
-From the repository root in PowerShell, audit and verify the frozen artifacts without loading 2025 sequences.
-
-```powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m src.audit_validation
-.\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
-```
-
-The audit's `--freeze` option creates a manifest when absent in an independent training workspace. The supplied frozen manifest is the evaluation input. The selected checkpoints and exact preprocessing metadata are prepared for Git distribution at their frozen paths. Sequence arrays and other checkpoints remain local. [Reproduction guide](reproduction.md#c-restore-and-verify-the-exact-frozen-models)
-
-Phase 8B completed the held-out evaluation. Use this command only in a separate reproduction workspace for a new evaluation of the same frozen artifacts. [Saved test results](../results/final_test/configuration_summary.csv)
-
-```powershell
-.\.venv\Scripts\python.exe -u -m src.evaluate_final --confirm-test-evaluation --device cuda:0
-```
-
-The command publishes six tables and provenance under `results/final_test/` and nine 300 DPI PNGs under `figures/final_test/`. Existing final output directories prevent another evaluation from starting. The example lap progression uses the driver-race with the most eligible test targets, with ties broken by event name and driver, and seed 42 provides the illustrative lap-only forecasts.
+The selected configurations and hyperparameters stay frozen after observing 2025. [Reproduction and verification](reproduction.md) · [Held-out results](../results/final_test/configuration_summary.csv)

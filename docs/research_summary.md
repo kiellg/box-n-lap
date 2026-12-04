@@ -16,7 +16,7 @@ All nine full-feature residual seed runs scored below persistence. Each of the t
 
 ## Sequence length on a common 2024 cohort
 
-The 3-, 5-, and 10-lap inputs all required ten eligible preceding laps, giving **13,399 training and 10,127 validation targets**. The shared transform used unique rows from eligible ten-lap training histories. Shorter inputs used the last 3 or 5 encoded laps. The five-lap results in this study use a smaller cohort and a different feature fit than the original five-lap benchmark. Persistence was 0.440691 s on the length-study cohort. [Sequence-length methodology](sequence_length_experiments.md) · [Saved metrics](../results/sequence_length/configuration_summary.csv)
+The 3-, 5-, and 10-lap inputs all required ten eligible preceding laps, giving **13,399 training and 10,127 validation targets**. The shared transform used unique rows from eligible ten-lap training histories. Shorter inputs used the last 3 or 5 encoded laps. The five-lap results in this study use a smaller cohort and a different feature fit than the original five-lap benchmark. Persistence was 0.440691 s on the length-study cohort. [Experimental design](final_evaluation_protocol.md#models-and-training) · [Saved metrics](../results/sequence_length/configuration_summary.csv)
 
 | Architecture | 3 laps mean MAE (s) | 5 laps mean MAE (s) | 10 laps mean MAE (s) |
 | --- | ---: | ---: | ---: |
@@ -40,7 +40,7 @@ RNN H32 (3,265 parameters), RNN H64 (8,577), and GRU H128 (75,777) formed the va
 
 ## Feature ablation and residual diagnostics on 2024 validation
 
-The ablation used width 64, residual forecasting, and the original five-lap cohort. The encoded feature sets were FULL (67), NOTYRE (63), NOIDENTITY (8), and LAPONLY (1). NOTYRE removed explicit tyre age and compound inputs while keeping stint and lap number as possible proxies. [Ablation design](feature_ablation.md) · [Saved metrics](../results/feature_ablation/configuration_summary.csv)
+The ablation used width 64, residual forecasting, and the original five-lap cohort. The encoded feature sets were FULL (67), NOTYRE (63), NOIDENTITY (8), and LAPONLY (1). NOTYRE removed explicit tyre age and compound inputs while keeping stint and lap number as possible proxies. [Experimental design](final_evaluation_protocol.md#models-and-training) · [Saved metrics](../results/feature_ablation/configuration_summary.csv)
 
 | Architecture | FULL mean MAE (s) | NOTYRE | NOIDENTITY | LAPONLY |
 | --- | ---: | ---: | ---: | ---: |
@@ -56,7 +56,7 @@ LAPONLY and NOIDENTITY had lower MAE for all three architectures than both persi
 | LSTM | 0.027653 | 0.156665 | 0.003 | 0.345 |
 | GRU | 0.096328 | 0.147653 | 0.213 | 0.345 |
 
-Full-feature LSTM had small corrections and weak alignment with actual changes. All three full-feature LSTM seeds selected epoch 1, while the median for lap-only LSTM was 37. The saved curves describe optimization and validation behavior. They provide no direct measurement of gradient magnitudes. [Residual diagnostics](../results/feature_ablation/residual_diagnostics_summary.csv) · [Epoch histories](../results/feature_ablation/epoch_history.csv)
+Full-feature LSTM had small corrections and weak alignment with actual changes. All three full-feature LSTM seeds selected epoch 1, while the median for lap-only LSTM was 37. The saved curves describe optimization and validation behavior. They provide no direct measurement of gradient magnitudes. [Residual diagnostics](../results/feature_ablation/residual_diagnostics_summary.csv) · [Seed 42 full-feature LSTM curve](../results/deep_learning/DL05/history.csv) · [Seed 42 lap-only LSTM curve](../results/feature_ablation/runs/ABL_LSTM_LAPONLY_S42/history.csv)
 
 ## Frozen held-out evaluation on 2025
 
@@ -81,6 +81,15 @@ The 14,162 targets across 22 eligible Grands Prix are common to every final mode
 The **frozen primary contrast** is LSTM LAPONLY versus persistence. It improved MAE by **5.15323%**. Model minus persistence MAE was **−0.0176388223 s**, with a pointwise 95% paired race-bootstrap interval of **[−0.0225472542, −0.0125408000] s**. The bootstrap uses 10,000 whole-race draws, with absolute errors averaged over seeds for each lap before pairing. The interval is below zero for this held-out cohort. The primary LSTM had all three seeds below persistence. [Final paired race bootstrap](../results/final_test/paired_race_bootstrap.csv)
 
 Lap-only GRU had the lowest numerical held-out MAE, 0.000233 s lower than the LSTM. The two reported intervals compare each model with persistence, so they do not establish a head-to-head architecture ranking. The full-feature direct models were worse than persistence in both seasons. The four full-feature residual secondary test intervals against persistence included zero. The two other lap-only models' secondary intervals against persistence were below zero. Secondary contrasts are pointwise and unadjusted for multiplicity. [Per-race test results](../results/final_test/mae_by_grand_prix.csv) · [Per-driver test results](../results/final_test/mae_by_driver.csv)
+
+## Figure guide
+
+| Topic | Retained figures |
+| --- | --- |
+| Validation experiments | [Seed comparison](../figures/reproducibility/mean_mae_seed_sd.png) · [Sequence length](../figures/sequence_length/mae_vs_sequence_length.png) · [Hidden size](../figures/hidden_size/mae_vs_hidden_size.png) · [Parameter-count frontier](../figures/hidden_size/mae_vs_parameters.png) |
+| Feature ablations and diagnostics | [Ablation MAE](../figures/feature_ablation/mean_mae_by_feature_set.png) · [Residual distributions](../figures/feature_ablation/predicted_and_actual_change_distributions.png) · [Correction magnitudes](../figures/feature_ablation/correction_magnitude.png) |
+| Held-out comparisons | [Test MAE](../figures/final_test/test_model_comparison.png) · [Primary and secondary paired intervals](../figures/final_test/paired_race_bootstrap.png) · [Validation versus test](../figures/final_test/validation_vs_test.png) · [Direct versus residual](../figures/final_test/direct_vs_residual.png) · [Full versus lap-only](../figures/final_test/full_vs_laponly.png) |
+| Held-out examples and complexity | [Accuracy versus parameter count](../figures/final_test/accuracy_vs_complexity.png) · [Example lap progression](../figures/final_test/example_lap_progression.png) |
 
 ## Limitations
 

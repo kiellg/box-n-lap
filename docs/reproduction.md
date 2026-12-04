@@ -1,118 +1,62 @@
-# Reproducing Box N' Lap
-
-Use the workflow that matches your goal. Reading published results, rebuilding data, evaluating the exact frozen checkpoints, and independently retraining models have different inputs and outputs.
+# Reproduction
 
 ## Installation
 
-The recorded environment is **Windows x64, CPython 3.11.9, PyTorch 2.11.0+cu128, CUDA 12.8, cuDNN 9.19.0**, and an **NVIDIA GeForce RTX 4070 Laptop GPU** with driver **616.56**. The local dependency snapshot pins the installed project dependencies and the dependencies of the CUDA PyTorch wheel. It includes pandas 3.1.2, PyArrow 26.0.1, NumPy 2.4.6, Matplotlib 3.11.2, scikit-learn 1.9.1, tqdm 4.70.1, and Jupyter 1.1.1. PyTorch is installed separately from its official wheel index. [Windows dependency snapshot](../requirements-lock.txt) · [Official CUDA 12.8 wheel index](https://download.pytorch.org/whl/cu128/torch/)
-
-**Reference Windows environment, PowerShell**
+The reference environment is Windows x64, Python 3.11.9, PyTorch 2.11.0+cu128, CUDA 12.8, cuDNN 9.19.0, and an RTX 4070 Laptop GPU with NVIDIA driver 616.56. The [dependency snapshot](../requirements-lock.txt) pins the installed Windows dependencies. Install the PyTorch wheel separately. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
 
 ~~~powershell
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
 .\.venv\Scripts\python.exe -m pip install --no-deps "torch==2.11.0+cu128" --index-url https://download.pytorch.org/whl/cu128
 .\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -c "import sys, torch; print(sys.version); print(torch.__version__, torch.version.cuda, torch.backends.cudnn.version()); print(torch.cuda.get_device_name(0) if torch.cuda.is_available() else 'CUDA unavailable')"
 ~~~
 
-For the portable Windows install, use the following commands. Install the matching CUDA wheel above for an NVIDIA GPU, or use the PyTorch CPU index for offline verification.
-
-~~~powershell
-python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# CPU alternative for verification
-.\.venv\Scripts\python.exe -m pip install "torch==2.11.0" --index-url https://download.pytorch.org/whl/cpu
-~~~
-
-**macOS or Linux**
+For portable installs, use `python -m venv .venv` on Windows or `python3 -m venv .venv` on macOS and Linux. Install `requirements.txt` with the environment's Python. The following are CPU verification and NVIDIA alternatives for Linux or Windows. Use `.venv/bin/python` on macOS and Linux and `.\.venv\Scripts\python.exe` on Windows. On macOS, install `torch==2.11.0` from the default index.
 
 ~~~bash
-python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
-# macOS CPU verification
-.venv/bin/python -m pip install "torch==2.11.0"
-~~~
-
-On Linux, choose the CPU wheel for verification or the CUDA 12.8 wheel for a compatible NVIDIA system.
-
-~~~bash
-# Linux CPU
+# Linux CPU verification
 .venv/bin/python -m pip install "torch==2.11.0" --index-url https://download.pytorch.org/whl/cpu
 # Linux NVIDIA CUDA 12.8
 .venv/bin/python -m pip install "torch==2.11.0+cu128" --index-url https://download.pytorch.org/whl/cu128
 ~~~
 
-The PowerShell runners assume this project's Windows virtual environment path. On macOS or Linux, use the corresponding [individual experiment commands](#d-independently-reproduce-training) with `.venv/bin/python`. CPU verification checks checkpoint contents and SHA256 hashes. Hardware, library builds, and device choice can affect training and inference reproducibility. [PyTorch installation guide](https://pytorch.org/get-started/locally/)
+## Inspect and verify the saved study
 
-## A. Inspect the published results
+Read the [research summary](research_summary.md), [test configuration metrics](../results/final_test/configuration_summary.csv), [test seed metrics](../results/final_test/seed_metrics.csv), and [paired race-bootstrap intervals](../results/final_test/paired_race_bootstrap.csv). These require no dataset or training. The [manifest](../experiments/final_evaluation_manifest.json) identifies the 30 published checkpoints, which total 3,128,190 bytes. The frozen preprocessing metadata is included at its original path.
 
-Reading CSVs and PNGs requires neither dataset preparation nor training. Start with the [research summary](research_summary.md), [final configuration metrics](../results/final_test/configuration_summary.csv), [seed metrics](../results/final_test/seed_metrics.csv), [paired bootstrap intervals](../results/final_test/paired_race_bootstrap.csv), and [evaluation provenance](../results/final_test/evaluation.json). The [frozen manifest](../experiments/final_evaluation_manifest.json) identifies the models scored on 2025 and records validation MAE and artifact hashes.
+~~~powershell
+.\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+~~~
 
-The published predictions CSV is 78,914,108 bytes (75.26 MiB), the largest existing tracked file. It exceeds GitHub's 50 MiB warning threshold and fits within the 100 MiB single-file limit. It remains at its original path with its original contents. [Test predictions](../results/final_test/test_predictions.csv) · [GitHub file limits](https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github)
+The verifier reads the frozen metadata and loads the checkpoints in weights-only mode on CPU. It leaves the test arrays unopened. To run `.\.venv\Scripts\python.exe -m src.audit_validation`, first restore the [supplement](#supplementary-archive) and prepare the original five-lap and common ten-lap training and validation inputs. The audit cross-checks all 90 completed runs and needs their detailed records and best checkpoints.
 
-## B. Download the dataset and reproduce preprocessing
+## Data preparation
 
-Download version 1 of Tanvinur Rahman Siam's FastF1-derived release using **Download All** and save it as `mendeley-f1-v1.zip` in Downloads. Extract the archive, and any nested release archive, so paths matching `datasets/year=*/event=*_session=R.parquet` remain intact. [Mendeley Data release, DOI 10.17632/djr8rnjtjp.1, CC BY 4.0](https://data.mendeley.com/datasets/djr8rnjtjp/1)
-
-Extract from the published repository root, then use that dataset path from a scratch workspace. The commands that rebuild preprocessing and figures write into the current source workspace. The scratch setup under [exact-model evaluation](#c-restore-and-verify-the-exact-frozen-models) also works for preprocessing alone.
+Download version 1 of Tanvinur Rahman Siam's release using **Download All** and save it as `mendeley-f1-v1.zip`. Extract the archive, and any nested release archive, so `datasets/year=*/event=*_session=R.parquet` remains intact. [Mendeley Data, DOI 10.17632/djr8rnjtjp.1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
 
 ~~~powershell
 New-Item -ItemType Directory -Force .\data\raw\mendeley | Out-Null
 tar -xf "$env:USERPROFILE\Downloads\mendeley-f1-v1.zip" -C .\data\raw\mendeley
 $boxLapDataset = (Resolve-Path .\data\raw\mendeley).Path
-# In the scratch workspace
+~~~
+
+On macOS or Linux, use `mkdir -p data/raw/mendeley` and `unzip ~/Downloads/mendeley-f1-v1.zip -d data/raw/mendeley`. Windows users can use a shorter directory such as `C:\f1-data` if extraction hits the path limit.
+
+Run preparation in a scratch workspace to preserve the published outputs. In the commands below, `$boxLapDataset` is the absolute path to the extracted data. On macOS and Linux, use `.venv/bin/python` and your absolute dataset path.
+
+~~~powershell
 .\.venv\Scripts\python.exe src/preprocess.py --dataset-root "$boxLapDataset"
 .\.venv\Scripts\python.exe src/eda.py
 .\.venv\Scripts\python.exe src/dataset.py --sequence-length 5
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ~~~
 
-If Windows extraction hits a path limit, extract into a shorter path such as `C:\f1-data` and pass `--dataset-root 'C:\f1-data'` to preprocessing. On macOS or Linux, the equivalent commands are:
+The general sequence and baseline commands accept 3, 5, and 10 inputs. The length study uses `src.sequence_length_data` to fit one feature transform for all input lengths on the ten-lap eligibility cohort. [Eligibility and preprocessing](preprocessing.md)
 
-~~~bash
-mkdir -p data/raw/mendeley
-unzip ~/Downloads/mendeley-f1-v1.zip -d data/raw/mendeley
-box_lap_dataset="$(cd data/raw/mendeley && pwd)"
-# In the scratch workspace
-.venv/bin/python src/preprocess.py --dataset-root "$box_lap_dataset"
-.venv/bin/python src/eda.py
-.venv/bin/python src/dataset.py --sequence-length 5
-.venv/bin/python -m unittest discover -s tests -v
-~~~
+## Scratch workspace
 
-Preprocessing writes split Parquets. Sequence preparation fits transforms on the 2022–2023 histories and uses them for the validation and reserved test sequences. This preparation is separate from evaluating the 2025 test targets. The general sequence and baseline commands accept lengths 3, 5, and 10. Adding `--target-history-length 10` to both commands limits comparisons to targets with ten eligible history laps. The dedicated Phase 6B command also shares the same ten-lap feature fit across all three lengths. [Preprocessing and cohort rules](preprocessing.md) · [Sequence-length study](sequence_length_experiments.md)
-
-## C. Restore and verify the exact frozen models
-
-The Git distribution consists of the manifest's 30 original `best.pt` files at their recorded paths, plus the 4,494-byte frozen preprocessing metadata file. The checkpoints total **3,128,190 bytes (2.98 MiB)**. Each row below gives the exact size of each individual seed file. Weights-only inspection verified model tensors and the expected experiment configuration, target transform, epoch, and validation MAE fields. The serialized checkpoint contains no optimizer resume state.
-
-| Frozen configuration | Seed 42 bytes | Seed 123 bytes | Seed 2026 bytes |
-| --- | ---: | ---: | ---: |
-| RNN FULL direct H64 | 39,601 | 39,601 | 39,601 |
-| LSTM FULL direct H64 | 141,745 | 141,745 | 141,745 |
-| GRU FULL direct H64 | 107,697 | 107,697 | 107,697 |
-| RNN FULL residual H64 | 39,601 | 39,601 | 39,601 |
-| LSTM FULL residual H64 | 141,745 | 141,745 | 141,745 |
-| GRU FULL residual H64 | 107,697 | 107,697 | 107,697 |
-| RNN LAPONLY H64 | 23,473 | 23,473 | 23,473 |
-| LSTM LAPONLY H64 | 74,929 | 74,929 | 74,929 |
-| GRU LAPONLY H64 | 57,777 | 57,777 | 57,777 |
-| GRU FULL residual H128 | 308,465 | 308,465 | 308,465 |
-
-Verify the exact published bytes from the repository root. This operation loads model state on CPU and reads the pinned metadata. It requires no sequence arrays.
-
-~~~powershell
-.\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
-~~~
-
-~~~bash
-.venv/bin/python -m src.evaluate_final --verify-manifest
-~~~
-
-### Re-evaluate frozen models in an isolated workspace
-
-The published workspace already has `results/final_test/` and `figures/final_test/`. The evaluator rejects an authorized run when either exists. For a separate reproduction, create a scratch directory using this PowerShell setup from a published checkout. The archive contains source and runners, so the original results never enter the scratch directory.
+From the published checkout, create a separate source-only workspace without the archived runs or final outputs. Install the reference environment in that directory and prepare the dataset there. Keep `$boxLapPublished` as the path back to the published checkout.
 
 ~~~powershell
 $boxLapPublished = (Get-Location).Path
@@ -126,7 +70,9 @@ if ($LASTEXITCODE -ne 0) { throw 'Source extraction failed' }
 Set-Location -LiteralPath $boxLapScratch
 ~~~
 
-Install the reference environment in the scratch directory and rebuild the five-lap arrays using workflow B. Copy the frozen manifest and checkpoint files from the published checkout. Confirm the rebuilt metadata has identical values before restoring the exact published metadata bytes. The evaluator also checks the regenerated train-array fingerprint.
+### Score the exact frozen models
+
+Use the original five-lap preparation in the scratch workspace. Copy the manifest and its checkpoints from the published checkout. Compare the regenerated metadata values before restoring the original metadata bytes. The evaluator also checks the regenerated training array fingerprint.
 
 ~~~powershell
 $boxLapManifestPath = 'experiments/final_evaluation_manifest.json'
@@ -145,94 +91,76 @@ Copy-Item -LiteralPath $boxLapPublishedMetadata -Destination $boxLapMetadata -Fo
 .\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
 ~~~
 
-If you choose to score the held-out season in this isolated workspace, authorize the evaluation there. Its outputs are written under the scratch directory. Keep model selection and hyperparameters frozen.
+Authorize scoring only in the isolated workspace, with its own output directories. The published evaluation has [fixed provenance](../results/final_test/evaluation.json).
 
 ~~~powershell
 .\.venv\Scripts\python.exe -u -m src.evaluate_final --confirm-test-evaluation --device cuda:0
 ~~~
 
-The existing published manifest SHA256 is `1d2d3322b4a24257b003799373274b949696182aa71e5a955a6ebc4abfd6bf23`. Git is configured to preserve the bytes of that file and its referenced preprocessing metadata and checkpoint files across checkouts. [Recorded provenance](../results/final_test/evaluation.json)
+### Independently train the experiments
 
-## D. Independently reproduce training
-
-Begin in a fresh scratch workspace using the source-export steps under workflow C. Use workflow B to rebuild the data. Initialize the experiment ledger with the published header so the scratch workspace records only its own runs.
+Start with a fresh scratch workspace and prepared data. Initialize the local ledger from the published header. The original baseline, smoke, and full-study commands are below. Individual run commands and phase notes are available after restoring the supplement. Interrupted training commands accept `--resume`. Independently trained checkpoint hashes may differ even with matching seeds.
 
 ~~~powershell
 Get-Content -LiteralPath (Join-Path $boxLapPublished 'experiments/experiment_log.csv') -TotalCount 1 |
     Set-Content -Encoding ascii experiments/experiment_log.csv
 .\.venv\Scripts\python.exe src/baseline.py --sequence-length 5
-~~~
-
-On macOS or Linux, run `.venv/bin/python src/baseline.py --sequence-length 5` after preparing the scratch ledger. The full controlled training workflow uses CUDA. Matching hardware, versions, dataset inputs, and seeds helps reproducibility. Independently trained weights may differ and can have different checkpoint hashes even when the seeds match.
-
-### Original six configurations
-
-The bounded smoke run uses isolated smoke outputs and at most two epochs.
-
-~~~powershell
 .\.venv\Scripts\python.exe -u -m src.train --experiment-id DL01 --architecture rnn --prediction-mode direct --device cuda --epochs 2 --smoke
-~~~
-
-Run the six full configurations in the scratch workspace with `.\experiments\run_recurrent.ps1`, or individually with these commands.
-
-~~~powershell
-.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL01 --architecture rnn --prediction-mode direct --device cuda
-.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL02 --architecture lstm --prediction-mode direct --device cuda
-.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL03 --architecture gru --prediction-mode direct --device cuda
-.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL04 --architecture rnn --prediction-mode residual --device cuda
-.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL05 --architecture lstm --prediction-mode residual --device cuda
-.\.venv\Scripts\python.exe -u -m src.train --experiment-id DL06 --architecture gru --prediction-mode residual --device cuda
+.\experiments\run_recurrent.ps1
 .\.venv\Scripts\python.exe -m src.compare_recurrent
-~~~
-
-Repeat an interrupted training command with `--resume`. The later runners also skip verified complete runs and resume incomplete runs.
-
-### Seed, length, capacity, and ablation studies
-
-Run these commands in order in the independent training workspace. The linked phase guides contain individual commands and parameter details.
-
-~~~powershell
 .\.venv\Scripts\python.exe -m src.compare_seeds --verify-seed42
 .\.venv\Scripts\python.exe -m src.compare_seeds --plan
 .\experiments\run_seeds.ps1
 .\.venv\Scripts\python.exe -m src.compare_seeds
-
 .\.venv\Scripts\python.exe -m src.sequence_length_data
 .\.venv\Scripts\python.exe -m src.compare_sequence_lengths --plan
 .\experiments\run_sequence_lengths.ps1
 .\.venv\Scripts\python.exe -m src.compare_sequence_lengths
-
 .\.venv\Scripts\python.exe -m src.compare_hidden_sizes --verify-reuse
 .\.venv\Scripts\python.exe -m src.compare_hidden_sizes --plan
 .\experiments\run_hidden_sizes.ps1
 .\.venv\Scripts\python.exe -m src.compare_hidden_sizes
-
 .\.venv\Scripts\python.exe -m src.compare_feature_ablation --diagnose-archives
 .\.venv\Scripts\python.exe -m src.compare_feature_ablation --plan
 .\experiments\run_feature_ablation.ps1
 .\.venv\Scripts\python.exe -m src.compare_feature_ablation
+.\.venv\Scripts\python.exe -m src.audit_validation
 ~~~
 
-[Individual seed runs](reproducibility.md#individual-training-commands) · [Individual length runs](sequence_length_experiments.md#individual-training) · [Individual capacity runs](hidden_size_experiments.md#individual-training) · [Individual ablation runs](feature_ablation.md#reproduction)
+Use `src.audit_validation --freeze` only to create a separate manifest for independently trained models in the scratch workspace. The submitted manifest and results identify the original frozen evaluation.
 
-After all 90 runs complete in the independent workspace, run `.\.venv\Scripts\python.exe -m src.audit_validation` to verify them. Its `--freeze` option can create a separate manifest for those independently generated weights in that workspace. The published 30-checkpoint manifest and final outputs remain the reference for the submitted evaluation.
+## Supplementary archive
 
-## Submission verification
+`artifacts/box-n-lap-experimental-artifacts.zip` contains **563 files** plus `inventory.json`. It preserves the bytes and original relative paths of detailed predictions, run configurations, metrics, learning curves, additional figures and notes, and 60 other best checkpoints needed for the full audit. The inventory records byte size, SHA256, and whether each file was Git-tracked when packaged. Prepared arrays and optimizer resume states stay local. The ZIP is **58,893,484 bytes** with SHA256 `47cea2413e1165448ef462eab4cefb522525f0df0b5a78f7e83f0b1ceed4fd01`.
 
-Run the offline tests and frozen artifact verifier from the published repository root before staging. The complete 90-run validation audit additionally needs the unselected local checkpoints and validation sequence arrays from the original workspace.
+Place the ZIP in `artifacts/` from the local copy or the repository's supplementary Release asset once published. The verifier checks every member against its inventory. Restoration recreates the original paths, skips byte-identical files, and refuses conflicting files. Use `--restore .` from the repository root to restore locally, or provide an empty directory to inspect the contents separately. After restoring and preparing data, `src.audit_validation` and the validation comparison scripts can read their original paths. To regenerate comparison outputs, use a scratch workspace so the published tables and figures stay intact.
 
 ~~~powershell
-.\.venv\Scripts\python.exe -m unittest discover -s tests -v
-.\.venv\Scripts\python.exe -m src.evaluate_final --verify-manifest
-git diff --exit-code -- experiments/final_evaluation_manifest.json results/final_test figures/final_test
+Get-FileHash -Algorithm SHA256 artifacts/box-n-lap-experimental-artifacts.zip
+python experiments/restore_artifacts.py
+python experiments/restore_artifacts.py --restore .
+~~~
+
+On macOS or Linux, use `shasum -a 256 artifacts/box-n-lap-experimental-artifacts.zip` and `python3 experiments/restore_artifacts.py`.
+
+### Manual publication and untracking
+
+1. Verify the local ZIP against the SHA256 above. Copy it to independent storage and verify the copied SHA256, or publish it and verify a fresh download before staging the removals.
+2. In GitHub, open **Releases**, choose **Draft a new release**, and select or create a tag for the research snapshot. Attach `box-n-lap-experimental-artifacts.zip` and its `.sha256` file from `artifacts/`. Include the SHA256 and the restoration link in the release notes. Review, then publish manually. [GitHub release instructions](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository)
+3. After the archive has been safely backed up or published and verified, generate the exact 503-path list from the ZIP. Review the dry run before staging. The real command stages removals from Git while preserving the local files.
+
+~~~powershell
+$boxLapUntrack = python experiments/restore_artifacts.py --list-tracked
+if ($LASTEXITCODE -ne 0) { throw 'Supplement verification failed' }
+$boxLapUntrack | Set-Content -Encoding ascii artifacts/box-n-lap-untrack.txt
+git --literal-pathspecs rm --cached --dry-run --pathspec-from-file=artifacts/box-n-lap-untrack.txt
+# After reviewing the dry run and verifying the independent archive copy
+git --literal-pathspecs rm --cached --pathspec-from-file=artifacts/box-n-lap-untrack.txt
+git diff --cached --stat
 git diff --check
-git status --short --untracked-files=all
+git status --short
 ~~~
 
-To stage the frozen artifacts manually, select exactly the manifest paths and the pinned preprocessing metadata. Stage the documentation and housekeeping edits after reviewing them separately.
+The exact path list includes 93 prediction CSVs, 351 detailed per-run files (including 81 learning curves), one aggregate epoch table, 39 figures, ten historical documents, and nine placeholders. The 15 retained figures, nine representative curves, numeric summary tables, and frozen artifacts are outside this list. Restoring the supplement keeps that evidence inspectable without adding it back to Git.
 
-~~~powershell
-$boxLapManifest = Get-Content experiments/final_evaluation_manifest.json -Raw | ConvertFrom-Json
-$boxLapFrozenPaths = @($boxLapManifest.models | ForEach-Object { $_.checkpoint_path }) + @($boxLapManifest.preprocessing.path)
-git add -- @boxLapFrozenPaths
-~~~
+Untracking reduces the size of the current checkout. Older commits still retain their original files.

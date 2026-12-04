@@ -1,0 +1,17 @@
+{
+  "manifest_sha256": "1d2d3322b4a24257b003799373274b949696182aa71e5a955a6ebc4abfd6bf23",
+  "test_sequence_digest": "456c0be800897b1c40a96d8935b2e66fa8a6608764a095462272de48a9218465",
+  "test_targets": 14162,
+  "neural_inference_device": "cuda:0",
+  "neural_inference_device_name": "NVIDIA GeForce RTX 4070 Laptop GPU",
+  "torch_version": "2.11.0+cu128",
+  "bootstrap": {
+    "replicates": 10000,
+    "seed": 401,
+    "unit": "Grand Prix"
+  },
+  "primary_comparison": {
+    "configuration": "lstm_laponly_h64",
+    "reference": "persistence"
+  }
+}

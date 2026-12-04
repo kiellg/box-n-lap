@@ -1,0 +1,287 @@
+Year,EventName,n_samples,configuration,mae_seconds
+2025,Abu Dhabi Grand Prix,847,persistence,0.3141440377804011
+2025,Austrian Grand Prix,705,persistence,0.3673574468085105
+2025,Azerbaijan Grand Prix,505,persistence,0.33845346534653453
+2025,Bahrain Grand Prix,639,persistence,0.33347261345852913
+2025,Belgian Grand Prix,432,persistence,0.27315277777777786
+2025,British Grand Prix,51,persistence,0.5275098039215684
+2025,Canadian Grand Prix,852,persistence,0.33720187793427203
+2025,Chinese Grand Prix,689,persistence,0.30633236574746037
+2025,Dutch Grand Prix,534,persistence,0.22832209737827744
+2025,Emilia Romagna Grand Prix,608,persistence,0.343287828947368
+2025,Hungarian Grand Prix,1046,persistence,0.3779034416826003
+2025,Italian Grand Prix,648,persistence,0.2430524691358021
+2025,Japanese Grand Prix,792,persistence,0.23932954545454524
+2025,Las Vegas Grand Prix,523,persistence,0.28497705544933083
+2025,Mexico City Grand Prix,820,persistence,0.3321219512195122
+2025,Miami Grand Prix,295,persistence,0.2244915254237286
+2025,Monaco Grand Prix,800,persistence,0.6612187499999999
+2025,Qatar Grand Prix,618,persistence,0.2511990291262135
+2025,Saudi Arabian Grand Prix,640,persistence,0.32591249999999994
+2025,Singapore Grand Prix,727,persistence,0.5786327372764792
+2025,São Paulo Grand Prix,779,persistence,0.28031065468549415
+2025,United States Grand Prix,612,persistence,0.33122712418300626
+2025,Abu Dhabi Grand Prix,847,moving_average,0.3422826446280995
+2025,Austrian Grand Prix,705,moving_average,0.3588365957446813
+2025,Azerbaijan Grand Prix,505,moving_average,0.3417081188118818
+2025,Bahrain Grand Prix,639,moving_average,0.35751486697965507
+2025,Belgian Grand Prix,432,moving_average,0.3444837962962958
+2025,British Grand Prix,51,moving_average,1.0466901960784316
+2025,Canadian Grand Prix,852,moving_average,0.37016384976525823
+2025,Chinese Grand Prix,689,moving_average,0.35573671988388966
+2025,Dutch Grand Prix,534,moving_average,0.24025243445692906
+2025,Emilia Romagna Grand Prix,608,moving_average,0.37464440789473663
+2025,Hungarian Grand Prix,1046,moving_average,0.4033520076481835
+2025,Italian Grand Prix,648,moving_average,0.2642870370370368
+2025,Japanese Grand Prix,792,moving_average,0.2626515151515149
+2025,Las Vegas Grand Prix,523,moving_average,0.3395885277246664
+2025,Mexico City Grand Prix,820,moving_average,0.3180634146341465
+2025,Miami Grand Prix,295,moving_average,0.2344047457627116
+2025,Monaco Grand Prix,800,moving_average,0.8160942500000004
+2025,Qatar Grand Prix,618,moving_average,0.2827242718446603
+2025,Saudi Arabian Grand Prix,640,moving_average,0.35940781249999987
+2025,Singapore Grand Prix,727,moving_average,0.5857370013755165
+2025,São Paulo Grand Prix,779,moving_average,0.2990577663671376
+2025,United States Grand Prix,612,moving_average,0.33434052287581717
+2025,Abu Dhabi Grand Prix,847,linear_regression,0.3078002486155499
+2025,Austrian Grand Prix,705,linear_regression,0.35468502223637577
+2025,Azerbaijan Grand Prix,505,linear_regression,0.35156882536683237
+2025,Bahrain Grand Prix,639,linear_regression,0.3113548848193178
+2025,Belgian Grand Prix,432,linear_regression,0.4529899565096431
+2025,British Grand Prix,51,linear_regression,0.5111233078213148
+2025,Canadian Grand Prix,852,linear_regression,0.338908162414997
+2025,Chinese Grand Prix,689,linear_regression,0.3983362750025797
+2025,Dutch Grand Prix,534,linear_regression,0.23308293713539355
+2025,Emilia Romagna Grand Prix,608,linear_regression,0.35247328627139357
+2025,Hungarian Grand Prix,1046,linear_regression,0.3778091010283679
+2025,Italian Grand Prix,648,linear_regression,0.31421425794493263
+2025,Japanese Grand Prix,792,linear_regression,0.4349965805785355
+2025,Las Vegas Grand Prix,523,linear_regression,0.290644129562836
+2025,Mexico City Grand Prix,820,linear_regression,0.32426841730725986
+2025,Miami Grand Prix,295,linear_regression,0.23323798325764555
+2025,Monaco Grand Prix,800,linear_regression,0.7397947888753776
+2025,Qatar Grand Prix,618,linear_regression,0.24530634103671972
+2025,Saudi Arabian Grand Prix,640,linear_regression,0.31942105350237465
+2025,Singapore Grand Prix,727,linear_regression,0.6176278491141894
+2025,São Paulo Grand Prix,779,linear_regression,0.2891262723127181
+2025,United States Grand Prix,612,linear_regression,0.35416927507467183
+2025,Abu Dhabi Grand Prix,847,rnn_full_direct_h64,0.43413387891567473
+2025,Austrian Grand Prix,705,rnn_full_direct_h64,0.43567788989429723
+2025,Azerbaijan Grand Prix,505,rnn_full_direct_h64,0.48674730710794656
+2025,Bahrain Grand Prix,639,rnn_full_direct_h64,0.453052411135756
+2025,Belgian Grand Prix,432,rnn_full_direct_h64,1.5280459568082736
+2025,British Grand Prix,51,rnn_full_direct_h64,0.6410843486756967
+2025,Canadian Grand Prix,852,rnn_full_direct_h64,0.4930485818871766
+2025,Chinese Grand Prix,689,rnn_full_direct_h64,0.8239110492571987
+2025,Dutch Grand Prix,534,rnn_full_direct_h64,0.3948974116669084
+2025,Emilia Romagna Grand Prix,608,rnn_full_direct_h64,0.44040092126137154
+2025,Hungarian Grand Prix,1046,rnn_full_direct_h64,0.5444644103809818
+2025,Italian Grand Prix,648,rnn_full_direct_h64,0.46816798163282386
+2025,Japanese Grand Prix,792,rnn_full_direct_h64,0.42847940763552905
+2025,Las Vegas Grand Prix,523,rnn_full_direct_h64,0.4531461861590649
+2025,Mexico City Grand Prix,820,rnn_full_direct_h64,0.4380165528883659
+2025,Miami Grand Prix,295,rnn_full_direct_h64,0.43203727356475646
+2025,Monaco Grand Prix,800,rnn_full_direct_h64,0.8795646155067567
+2025,Qatar Grand Prix,618,rnn_full_direct_h64,0.3881983993095044
+2025,Saudi Arabian Grand Prix,640,rnn_full_direct_h64,0.4717029736563153
+2025,Singapore Grand Prix,727,rnn_full_direct_h64,0.7162873174396931
+2025,São Paulo Grand Prix,779,rnn_full_direct_h64,0.44809430196767963
+2025,United States Grand Prix,612,rnn_full_direct_h64,0.44148123055497934
+2025,Abu Dhabi Grand Prix,847,lstm_full_direct_h64,0.41595439407884416
+2025,Austrian Grand Prix,705,lstm_full_direct_h64,0.44473958950255515
+2025,Azerbaijan Grand Prix,505,lstm_full_direct_h64,0.49419579294603083
+2025,Bahrain Grand Prix,639,lstm_full_direct_h64,0.4472297865009285
+2025,Belgian Grand Prix,432,lstm_full_direct_h64,1.7057358436504046
+2025,British Grand Prix,51,lstm_full_direct_h64,0.6972064392763607
+2025,Canadian Grand Prix,852,lstm_full_direct_h64,0.6780423678904225
+2025,Chinese Grand Prix,689,lstm_full_direct_h64,1.9830613942342286
+2025,Dutch Grand Prix,534,lstm_full_direct_h64,0.5333012979997119
+2025,Emilia Romagna Grand Prix,608,lstm_full_direct_h64,0.4196502821472789
+2025,Hungarian Grand Prix,1046,lstm_full_direct_h64,0.8646249742364825
+2025,Italian Grand Prix,648,lstm_full_direct_h64,1.087560345051493
+2025,Japanese Grand Prix,792,lstm_full_direct_h64,1.1118710760958666
+2025,Las Vegas Grand Prix,523,lstm_full_direct_h64,0.43283643279995
+2025,Mexico City Grand Prix,820,lstm_full_direct_h64,0.4872879363462492
+2025,Miami Grand Prix,295,lstm_full_direct_h64,0.49116220904294894
+2025,Monaco Grand Prix,800,lstm_full_direct_h64,1.7193892266908615
+2025,Qatar Grand Prix,618,lstm_full_direct_h64,0.6028723435544947
+2025,Saudi Arabian Grand Prix,640,lstm_full_direct_h64,0.44730958591054604
+2025,Singapore Grand Prix,727,lstm_full_direct_h64,0.7805794690046093
+2025,São Paulo Grand Prix,779,lstm_full_direct_h64,0.7964119494134951
+2025,United States Grand Prix,612,lstm_full_direct_h64,0.5192782916485208
+2025,Abu Dhabi Grand Prix,847,gru_full_direct_h64,0.40615803409624457
+2025,Austrian Grand Prix,705,gru_full_direct_h64,0.4480756240311736
+2025,Azerbaijan Grand Prix,505,gru_full_direct_h64,0.5167529568927742
+2025,Bahrain Grand Prix,639,gru_full_direct_h64,0.43870035634550975
+2025,Belgian Grand Prix,432,gru_full_direct_h64,1.4965642702054074
+2025,British Grand Prix,51,gru_full_direct_h64,0.6643134499540969
+2025,Canadian Grand Prix,852,gru_full_direct_h64,0.5832246223188551
+2025,Chinese Grand Prix,689,gru_full_direct_h64,1.5059794397739859
+2025,Dutch Grand Prix,534,gru_full_direct_h64,0.3972753589885228
+2025,Emilia Romagna Grand Prix,608,gru_full_direct_h64,0.44508367302971574
+2025,Hungarian Grand Prix,1046,gru_full_direct_h64,0.6457200639946887
+2025,Italian Grand Prix,648,gru_full_direct_h64,0.7872890418837175
+2025,Japanese Grand Prix,792,gru_full_direct_h64,0.8078710135590706
+2025,Las Vegas Grand Prix,523,gru_full_direct_h64,0.41524477755619493
+2025,Mexico City Grand Prix,820,gru_full_direct_h64,0.4348290730325302
+2025,Miami Grand Prix,295,gru_full_direct_h64,0.361595803620824
+2025,Monaco Grand Prix,800,gru_full_direct_h64,1.0829751525785418
+2025,Qatar Grand Prix,618,gru_full_direct_h64,0.43814175995931104
+2025,Saudi Arabian Grand Prix,640,gru_full_direct_h64,0.43314790040785195
+2025,Singapore Grand Prix,727,gru_full_direct_h64,0.7137971451359327
+2025,São Paulo Grand Prix,779,gru_full_direct_h64,0.5134300597031781
+2025,United States Grand Prix,612,gru_full_direct_h64,0.4561746279625857
+2025,Abu Dhabi Grand Prix,847,rnn_full_residual_h64,0.3042268713688558
+2025,Austrian Grand Prix,705,rnn_full_residual_h64,0.3495147980769514
+2025,Azerbaijan Grand Prix,505,rnn_full_residual_h64,0.32739492575450785
+2025,Bahrain Grand Prix,639,rnn_full_residual_h64,0.308772394187735
+2025,Belgian Grand Prix,432,rnn_full_residual_h64,0.387234098314352
+2025,British Grand Prix,51,rnn_full_residual_h64,0.5195444743931196
+2025,Canadian Grand Prix,852,rnn_full_residual_h64,0.33723287514469347
+2025,Chinese Grand Prix,689,rnn_full_residual_h64,0.30218526844279603
+2025,Dutch Grand Prix,534,rnn_full_residual_h64,0.2223747560382485
+2025,Emilia Romagna Grand Prix,608,rnn_full_residual_h64,0.3329807113421294
+2025,Hungarian Grand Prix,1046,rnn_full_residual_h64,0.3641071278011606
+2025,Italian Grand Prix,648,rnn_full_residual_h64,0.2533003697359663
+2025,Japanese Grand Prix,792,rnn_full_residual_h64,0.24856564319225294
+2025,Las Vegas Grand Prix,523,rnn_full_residual_h64,0.281120231782754
+2025,Mexico City Grand Prix,820,rnn_full_residual_h64,0.317850376663167
+2025,Miami Grand Prix,295,rnn_full_residual_h64,0.2398266199619167
+2025,Monaco Grand Prix,800,rnn_full_residual_h64,0.6570555649894348
+2025,Qatar Grand Prix,618,rnn_full_residual_h64,0.238726800487372
+2025,Saudi Arabian Grand Prix,640,rnn_full_residual_h64,0.31488053969769564
+2025,Singapore Grand Prix,727,rnn_full_residual_h64,0.5614005066505238
+2025,São Paulo Grand Prix,779,rnn_full_residual_h64,0.2829561189023846
+2025,United States Grand Prix,612,rnn_full_residual_h64,0.3258287405509783
+2025,Abu Dhabi Grand Prix,847,lstm_full_residual_h64,0.3126873085057169
+2025,Austrian Grand Prix,705,lstm_full_residual_h64,0.36611032646888964
+2025,Azerbaijan Grand Prix,505,lstm_full_residual_h64,0.3364854485238486
+2025,Bahrain Grand Prix,639,lstm_full_residual_h64,0.32417359678093594
+2025,Belgian Grand Prix,432,lstm_full_residual_h64,0.2812193246535364
+2025,British Grand Prix,51,lstm_full_residual_h64,0.5278093414590936
+2025,Canadian Grand Prix,852,lstm_full_residual_h64,0.33762198332811477
+2025,Chinese Grand Prix,689,lstm_full_residual_h64,0.30566325598243954
+2025,Dutch Grand Prix,534,lstm_full_residual_h64,0.2299852476639053
+2025,Emilia Romagna Grand Prix,608,lstm_full_residual_h64,0.34447194702123357
+2025,Hungarian Grand Prix,1046,lstm_full_residual_h64,0.37755124136498164
+2025,Italian Grand Prix,648,lstm_full_residual_h64,0.2462485611506941
+2025,Japanese Grand Prix,792,lstm_full_residual_h64,0.2449446249669517
+2025,Las Vegas Grand Prix,523,lstm_full_residual_h64,0.28368521892603143
+2025,Mexico City Grand Prix,820,lstm_full_residual_h64,0.3332980478919179
+2025,Miami Grand Prix,295,lstm_full_residual_h64,0.2277068813604025
+2025,Monaco Grand Prix,800,lstm_full_residual_h64,0.6625319301405536
+2025,Qatar Grand Prix,618,lstm_full_residual_h64,0.247570359081723
+2025,Saudi Arabian Grand Prix,640,lstm_full_residual_h64,0.3273069228245865
+2025,Singapore Grand Prix,727,lstm_full_residual_h64,0.580001611747326
+2025,São Paulo Grand Prix,779,lstm_full_residual_h64,0.2777976010350124
+2025,United States Grand Prix,612,lstm_full_residual_h64,0.3310693771314345
+2025,Abu Dhabi Grand Prix,847,gru_full_residual_h64,0.30502163346843
+2025,Austrian Grand Prix,705,gru_full_residual_h64,0.3531692343395708
+2025,Azerbaijan Grand Prix,505,gru_full_residual_h64,0.32738041472394797
+2025,Bahrain Grand Prix,639,gru_full_residual_h64,0.3115460464839161
+2025,Belgian Grand Prix,432,gru_full_residual_h64,0.31051067789187736
+2025,British Grand Prix,51,gru_full_residual_h64,0.5163231454972957
+2025,Canadian Grand Prix,852,gru_full_residual_h64,0.3393277034676866
+2025,Chinese Grand Prix,689,gru_full_residual_h64,0.30516236799301655
+2025,Dutch Grand Prix,534,gru_full_residual_h64,0.23648316951828643
+2025,Emilia Romagna Grand Prix,608,gru_full_residual_h64,0.3326786003986253
+2025,Hungarian Grand Prix,1046,gru_full_residual_h64,0.36928106354262435
+2025,Italian Grand Prix,648,gru_full_residual_h64,0.2651708245892073
+2025,Japanese Grand Prix,792,gru_full_residual_h64,0.26159029450996857
+2025,Las Vegas Grand Prix,523,gru_full_residual_h64,0.2894685346692143
+2025,Mexico City Grand Prix,820,gru_full_residual_h64,0.3191166334418296
+2025,Miami Grand Prix,295,gru_full_residual_h64,0.23365490799458244
+2025,Monaco Grand Prix,800,gru_full_residual_h64,0.6699354725966781
+2025,Qatar Grand Prix,618,gru_full_residual_h64,0.24077576100148768
+2025,Saudi Arabian Grand Prix,640,gru_full_residual_h64,0.31938613363759216
+2025,Singapore Grand Prix,727,gru_full_residual_h64,0.5673212089466346
+2025,São Paulo Grand Prix,779,gru_full_residual_h64,0.27934107865079905
+2025,United States Grand Prix,612,gru_full_residual_h64,0.32431663028548785
+2025,Abu Dhabi Grand Prix,847,rnn_laponly_h64,0.3042250642096786
+2025,Austrian Grand Prix,705,rnn_laponly_h64,0.35504997617371215
+2025,Azerbaijan Grand Prix,505,rnn_laponly_h64,0.3198611266612056
+2025,Bahrain Grand Prix,639,rnn_laponly_h64,0.31545949154281566
+2025,Belgian Grand Prix,432,rnn_laponly_h64,0.2553802695274601
+2025,British Grand Prix,51,rnn_laponly_h64,0.5257554667980686
+2025,Canadian Grand Prix,852,rnn_laponly_h64,0.32609142445323475
+2025,Chinese Grand Prix,689,rnn_laponly_h64,0.3004038687672962
+2025,Dutch Grand Prix,534,rnn_laponly_h64,0.2101606081437806
+2025,Emilia Romagna Grand Prix,608,rnn_laponly_h64,0.32838058396285286
+2025,Hungarian Grand Prix,1046,rnn_laponly_h64,0.3533974592309275
+2025,Italian Grand Prix,648,rnn_laponly_h64,0.2246886317467757
+2025,Japanese Grand Prix,792,rnn_laponly_h64,0.22611059960760094
+2025,Las Vegas Grand Prix,523,rnn_laponly_h64,0.2802506541318968
+2025,Mexico City Grand Prix,820,rnn_laponly_h64,0.30877600063677385
+2025,Miami Grand Prix,295,rnn_laponly_h64,0.2182113775886212
+2025,Monaco Grand Prix,800,rnn_laponly_h64,0.6515618008739252
+2025,Qatar Grand Prix,618,rnn_laponly_h64,0.23189496766527112
+2025,Saudi Arabian Grand Prix,640,rnn_laponly_h64,0.3095851933002366
+2025,Singapore Grand Prix,727,rnn_laponly_h64,0.5496614022495756
+2025,São Paulo Grand Prix,779,rnn_laponly_h64,0.26444110191734277
+2025,United States Grand Prix,612,rnn_laponly_h64,0.31588472716401056
+2025,Abu Dhabi Grand Prix,847,lstm_laponly_h64,0.2968176934803794
+2025,Austrian Grand Prix,705,lstm_laponly_h64,0.3395125597113646
+2025,Azerbaijan Grand Prix,505,lstm_laponly_h64,0.3095429243246195
+2025,Bahrain Grand Prix,639,lstm_laponly_h64,0.3257711811170359
+2025,Belgian Grand Prix,432,lstm_laponly_h64,0.2535428459172391
+2025,British Grand Prix,51,lstm_laponly_h64,0.5338291696193491
+2025,Canadian Grand Prix,852,lstm_laponly_h64,0.3280034746553361
+2025,Chinese Grand Prix,689,lstm_laponly_h64,0.29917664934623944
+2025,Dutch Grand Prix,534,lstm_laponly_h64,0.20808074839758356
+2025,Emilia Romagna Grand Prix,608,lstm_laponly_h64,0.32608379217729194
+2025,Hungarian Grand Prix,1046,lstm_laponly_h64,0.34987693463712555
+2025,Italian Grand Prix,648,lstm_laponly_h64,0.22918277058401287
+2025,Japanese Grand Prix,792,lstm_laponly_h64,0.21483579976566447
+2025,Las Vegas Grand Prix,523,lstm_laponly_h64,0.275911487585661
+2025,Mexico City Grand Prix,820,lstm_laponly_h64,0.29459913572842406
+2025,Miami Grand Prix,295,lstm_laponly_h64,0.21153196400340746
+2025,Monaco Grand Prix,800,lstm_laponly_h64,0.6632091263402937
+2025,Qatar Grand Prix,618,lstm_laponly_h64,0.25919815739922514
+2025,Saudi Arabian Grand Prix,640,lstm_laponly_h64,0.30360353864035916
+2025,Singapore Grand Prix,727,lstm_laponly_h64,0.5454531130420044
+2025,São Paulo Grand Prix,779,lstm_laponly_h64,0.26423422505074434
+2025,United States Grand Prix,612,lstm_laponly_h64,0.3110213550427993
+2025,Abu Dhabi Grand Prix,847,gru_laponly_h64,0.2994014174855366
+2025,Austrian Grand Prix,705,gru_laponly_h64,0.33501714384660025
+2025,Azerbaijan Grand Prix,505,gru_laponly_h64,0.3103595744481125
+2025,Bahrain Grand Prix,639,gru_laponly_h64,0.3095887095238753
+2025,Belgian Grand Prix,432,gru_laponly_h64,0.25223834020727415
+2025,British Grand Prix,51,gru_laponly_h64,0.5292701068753729
+2025,Canadian Grand Prix,852,gru_laponly_h64,0.32463722465462064
+2025,Chinese Grand Prix,689,gru_laponly_h64,0.3066290435740311
+2025,Dutch Grand Prix,534,gru_laponly_h64,0.20821851032493452
+2025,Emilia Romagna Grand Prix,608,gru_laponly_h64,0.3252561649969195
+2025,Hungarian Grand Prix,1046,gru_laponly_h64,0.3520612404199004
+2025,Italian Grand Prix,648,gru_laponly_h64,0.22600606657899586
+2025,Japanese Grand Prix,792,gru_laponly_h64,0.22047925764315943
+2025,Las Vegas Grand Prix,523,gru_laponly_h64,0.2802948418037958
+2025,Mexico City Grand Prix,820,gru_laponly_h64,0.2952763478900994
+2025,Miami Grand Prix,295,gru_laponly_h64,0.214876019633746
+2025,Monaco Grand Prix,800,gru_laponly_h64,0.6629311157669234
+2025,Qatar Grand Prix,618,gru_laponly_h64,0.24890536239240008
+2025,Saudi Arabian Grand Prix,640,gru_laponly_h64,0.3057045998706686
+2025,Singapore Grand Prix,727,gru_laponly_h64,0.5496754473066242
+2025,São Paulo Grand Prix,779,gru_laponly_h64,0.2615082284175213
+2025,United States Grand Prix,612,gru_laponly_h64,0.3148385280964139
+2025,Abu Dhabi Grand Prix,847,gru_full_residual_h128,0.3015125177651202
+2025,Austrian Grand Prix,705,gru_full_residual_h128,0.34739740225161686
+2025,Azerbaijan Grand Prix,505,gru_full_residual_h128,0.3216620728595029
+2025,Bahrain Grand Prix,639,gru_full_residual_h128,0.3040764999682504
+2025,Belgian Grand Prix,432,gru_full_residual_h128,0.32826085434830654
+2025,British Grand Prix,51,gru_full_residual_h128,0.531503062860154
+2025,Canadian Grand Prix,852,gru_full_residual_h128,0.3333665733365914
+2025,Chinese Grand Prix,689,gru_full_residual_h128,0.30923369652557553
+2025,Dutch Grand Prix,534,gru_full_residual_h128,0.21936892317474577
+2025,Emilia Romagna Grand Prix,608,gru_full_residual_h128,0.33072842035679656
+2025,Hungarian Grand Prix,1046,gru_full_residual_h128,0.36529144643111844
+2025,Italian Grand Prix,648,gru_full_residual_h128,0.26578938616570075
+2025,Japanese Grand Prix,792,gru_full_residual_h128,0.26635068801839773
+2025,Las Vegas Grand Prix,523,gru_full_residual_h128,0.288813266823957
+2025,Mexico City Grand Prix,820,gru_full_residual_h128,0.3089499460730013
+2025,Miami Grand Prix,295,gru_full_residual_h128,0.226940319903543
+2025,Monaco Grand Prix,800,gru_full_residual_h128,0.6890255540363871
+2025,Qatar Grand Prix,618,gru_full_residual_h128,0.23390341621606028
+2025,Saudi Arabian Grand Prix,640,gru_full_residual_h128,0.3130144791029892
+2025,Singapore Grand Prix,727,gru_full_residual_h128,0.5580630236680892
+2025,São Paulo Grand Prix,779,gru_full_residual_h128,0.27346650920372173
+2025,United States Grand Prix,612,gru_full_residual_h128,0.32408458560195874

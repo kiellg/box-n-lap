@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.40849512912664865,
+  "rmse_seconds": 0.7593651974601784,
+  "r2": 0.9943933984151017,
+  "n_samples": 15031,
+  "experiment_id": "CAP_GRU_H128_S42",
+  "epochs_completed": 21,
+  "best_epoch": 11,
+  "stop_reason": "patience",
+  "training_time_seconds": 8.326129700020829,
+  "inference_time_seconds": 0.026499599996895995,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\hidden_size\\runs\\CAP_GRU_H128_S42\\best.pt"
+}

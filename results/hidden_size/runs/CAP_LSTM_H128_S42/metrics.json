@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4151496135762165,
+  "rmse_seconds": 0.7928085758748666,
+  "r2": 0.9938886804060202,
+  "n_samples": 15031,
+  "experiment_id": "CAP_LSTM_H128_S42",
+  "epochs_completed": 11,
+  "best_epoch": 1,
+  "stop_reason": "patience",
+  "training_time_seconds": 4.62240649999876,
+  "inference_time_seconds": 0.029368700001214165,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\hidden_size\\runs\\CAP_LSTM_H128_S42\\best.pt"
+}

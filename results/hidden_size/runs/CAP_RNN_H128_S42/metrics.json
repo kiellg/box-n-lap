@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.4099525739722684,
+  "rmse_seconds": 0.7763171659471317,
+  "r2": 0.9941402822684555,
+  "n_samples": 15031,
+  "experiment_id": "CAP_RNN_H128_S42",
+  "epochs_completed": 17,
+  "best_epoch": 7,
+  "stop_reason": "patience",
+  "training_time_seconds": 6.522420000022976,
+  "inference_time_seconds": 0.023065800000040326,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\hidden_size\\runs\\CAP_RNN_H128_S42\\best.pt"
+}

@@ -1,30 +1,30 @@
-# Box N' Lap
+# Box N' Lap: A Comparative Study of Recurrent Neural Networks for Formula 1 Race Pace Forecasting
 
-**Box earlier. Lap faster.**
-
-Box N' Lap is a proposed self-defined deep learning project for CMPE 401 at UBC. It will forecast Formula 1 race lap times from the Mendeley event-level lap dataset and use the best-performing model in a simplified pit stop strategy simulator.
+Box N' Lap is an instructor-approved self-defined project for CMPE 401 at UBC. It will compare recurrent architectures for forecasting the next Formula 1 race lap using the 2022-2025 Mendeley event-level lap dataset.
 
 ## Motivation
 
-A pit stop costs time immediately, while fresher tires can recover some of that time over later laps. Forecasting how lap times change over a stint can help estimate when that trade-off favors an earlier or later stop.
+Recent lap times and race context can help predict a driver's next lap. Comparing recurrent architectures on the same laps tests whether gated models improve forecasts over a vanilla recurrent network and simple baselines.
 
 ## Objectives
 
-- Predict a driver's next race lap time from information available at the end of the current lap.
-- Compare long short-term memory (LSTM) and gated recurrent unit (GRU) models against persistence and linear regression baselines.
-- Use the best-performing model to compare candidate pit stop laps by projected remaining race time.
+- **Primary objective.** Compare vanilla recurrent neural networks (RNNs), long short-term memory (LSTM), and gated recurrent unit (GRU) models for next-lap forecasting. Use persistence, moving average, and linear regression as reference baselines.
+- Compare direct lap-time prediction with residual prediction relative to the last completed lap.
+- Investigate the effects of sequence length and model complexity.
+- Evaluate the contribution of tyre and race-context features.
+- Investigate a simplified pit-stop simulation as an extended application if multi-lap forecasts and pit-loss assumptions support a defensible comparison.
 
 ## Planned methodology
 
-Use Formula 1 race sessions from 2022 to 2025, with 2022 and 2023 for training, 2024 for validation, and 2025 for testing. Build consecutive lap histories within each driver and race. Predict lap `t+1` using completed-lap information through lap `t`. The clean-pace benchmark conditions evaluation on the target lap meeting eligibility criteria. Fit any future scalers or encoders on training data. Tune models and run ablations on 2024, then evaluate the finalized configurations on 2025 using MAE, RMSE, and R².
+Use 2022-2023 for training, 2024 for validation, and 2025 for testing. The four seasons span the technical regulation era that began with the 2022 aerodynamic rules. Keeping the splits within this era limits the shift in lap-pace conditions associated with major rule changes, including the 2026 redesign of the chassis, aerodynamics, and power unit. [FIA overview of the regulation changes](https://www.fia.com/news/f1s-new-era-everything-you-need-know-about-how-fia-making-formula-1-more-competitive-more)
 
-The simulator will compare candidate stops from a common race state using forecast lap times and an assumed pit lane time loss. A Streamlit dashboard is an optional extension.
+Build consecutive lap histories within each driver and race. Predict lap `t+1` using completed-lap information through lap `t`. The clean-pace benchmark conditions evaluation on the target lap meeting eligibility criteria. Fit scalers and encoders on training data, tune models and run ablations on the same 2024 targets, then freeze configurations before evaluating 2025 using MAE, RMSE, and R².
 
 ## Repository structure
 
 | Path | Purpose |
 | --- | --- |
-| `data/raw/` | Local Mendeley release and optional FastF1 exports |
+| `data/raw/` | Local Mendeley release |
 | `data/processed/` | Local canonical laps, chronological splits, and prepared sequence arrays |
 | `src/` | Data preparation, training, evaluation, and simulation code |
 | `models/` | Model definitions |
@@ -57,9 +57,9 @@ python3 -m venv .venv
 
 Install PyTorch separately when the modeling phase begins.
 
-## Primary dataset
+## Dataset
 
-Download version 1 of Tanvinur Rahman Siam's *Multi-Season Formula 1 Lap Dataset with Race-Control-Based Safety Car Labels (2022-2025)* using **Download All**. Save the ZIP as `mendeley-f1-v1.zip` in your Downloads folder. The release is licensed CC BY 4.0 and its DOI is `10.17632/djr8rnjtjp.1`. [Mendeley Data download](https://data.mendeley.com/datasets/djr8rnjtjp/1)
+The event-level Parquets from version 1 of Tanvinur Rahman Siam's *Multi-Season Formula 1 Lap Dataset with Race-Control-Based Safety Car Labels (2022-2025)* are the project's sole data source. Siam derived the dataset from FastF1. The release is licensed CC BY 4.0 and its DOI is `10.17632/djr8rnjtjp.1`. Use **Download All** and save the ZIP as `mendeley-f1-v1.zip` in your Downloads folder. [Mendeley Data download](https://data.mendeley.com/datasets/djr8rnjtjp/1)
 
 From the repository root, extract the archive so the nested `datasets/year=*/event=*_session=R.parquet` paths are preserved. If the download contains a nested release archive, extract that archive too. For Windows, use PowerShell.
 
@@ -119,28 +119,9 @@ Five historical laps is the default. The sequence command fits imputation, scali
 
 Both commands accept `--sequence-length 3`, `5`, or `10`. To compare lengths on common targets, pass `--target-history-length 10` to both commands for each length. This requires each target to have ten eligible preceding laps. Output CSVs and figures reflect the latest run. The experiment log keeps one entry per model, sequence length, and target-history requirement. See the [baseline methodology](docs/baseline_methodology.md) for features, scores, and output definitions.
 
-## Optional FastF1 collection
-
-Run these commands from the repository root with the environment's Python. FastF1 3.10.0 requires an F1 TV Access, Pro, or Premium account to download historical lap timing and weather from Formula 1. Sign in through the FastF1 CLI if you need to establish or renew authentication. [FastF1 account documentation](https://github.com/theOehrly/Fast-F1/blob/main/docs/api_reference/accounts_auth.rst)
-
-```bash
-python -m fastf1 auth f1tv --authenticate
-```
-
-Start with Bahrain 2024, round 1. After checking its exports, run the four-season collection.
-
-```bash
-python src/collect_data.py --years 2024 --rounds 1
-python src/collect_data.py --years 2022 2023 2024 2025
-```
-
-`--rounds` selects the listed Grand Prix round numbers in each requested year. The collector loads the full race session and writes separate lap and timestamped weather CSVs under `data/raw/<year>/`. It keeps a per-race record in `data/raw/collection_summary.csv` and reuses the `.fastf1_cache/` cache on subsequent runs.
-
-Rerun the same command to retry failures and resume after interruptions. The collector skips completed races with both exports present. Add `--force` to rebuild selected exports using FastF1's cache. Individual race failures are logged and collection continues. If FastF1 reaches a hard rate limit, rerun the command later to resume. The preprocessing pipeline reads the Mendeley Parquets independently of these optional exports.
-
 ## Project status
 
-The Mendeley audit, preprocessing, training-only EDA, and validation baselines are complete. Recurrent models, final test evaluation, and pit-stop simulation are planned.
+The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. The recurrent architecture comparison is the next milestone. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

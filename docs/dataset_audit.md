@@ -1,6 +1,6 @@
 # Box N' Lap dataset feasibility audit
 
-**Decision:** Use the event-level Parquets as the source for next-lap forecasting and a simplified pit-stop simulator. They contain 98,956 lap records from 90 Grands Prix, with usable consecutive sequences in all three planned splits. The simulator can compare scenarios under stated assumptions. The available records cannot establish what would have happened under an alternative real-race strategy.
+Use the event-level Parquets as the sole data source for next-lap forecasting. They contain 98,956 lap records from 90 Grands Prix, with usable consecutive sequences in all three planned splits. The pit records support investigating a simplified simulation if multi-lap validation supports the rollout. Outcomes for alternative stop laps are unobserved.
 
 ## Source and inventory
 
@@ -81,7 +81,7 @@ Candidate windows below require consecutive positive timed laps for the entire h
 | 2024 | 25,797 | 23,653 | 21,115 | 9,936 |
 | 2025 | 24,556 | 22,617 | 20,231 | 9,596 |
 
-This is enough coverage to evaluate LSTM and GRU models alongside persistence and linear regression using the same eligible target laps. Overlapping windows are correlated. Summarize errors by race as well as across laps. A benchmark defined using the target lap's realized track state measures performance conditional on that state.
+The coverage supports comparing vanilla RNN, LSTM, and GRU models alongside persistence, moving average, and linear regression using the same eligible target laps. Overlapping windows are correlated. Summarize errors by race as well as across laps. A benchmark defined using the target lap's realized track state measures performance conditional on that state.
 
 ## Engineered features and leakage
 
@@ -100,4 +100,4 @@ Define the forecast cutoff at the end of lap `t` and predict `LapTime` on lap `t
 
 The Grand Prix event files contain 3,394 pit-in and 3,392 pit-out timestamps. Pairing a lap's pit-in with a later pit-out timestamp on the immediately following lap for the same driver and race finds 3,285 candidate pairs. Of these, 3,259 coincide with an increase in `Stint`. The median entry-to-exit interval is 23.72 seconds, with a maximum of 7,610.05 seconds. Such intervals may include long interruptions, and entry-to-exit time measures time in pit lane. Estimating net race-time loss also requires an estimate of the on-track time displaced by the stop.
 
-Use the forecasts for baseline lap pace and compare candidate stop laps from a common observed race state. Specify the post-stop compound and starting age, account for pit loss once, and test how rankings change across plausible losses. Use clean event-level stops from training data if calibrating that assumption. Future traffic, fuel load, tyre set availability, warm-up, interruptions, and rival responses remain uncertain. State the assumed race horizon and weather conditions, and interpret rankings as scenario results.
+If multi-lap validation supports the optional simulation, use the forecasts for clean lap pace and compare candidate stop laps from a common observed race state. Specify the post-stop compound and starting age, account for pit loss once, and test how rankings change across plausible losses. Use clean event-level stops from training data if calibrating that assumption. Future traffic, fuel load, tyre set availability, warm-up, interruptions, and rival responses remain uncertain. State the assumed race horizon and weather conditions, and interpret rankings as scenario results.

@@ -2,7 +2,7 @@
 
 ## Inputs and validation
 
-The primary source is the event Parquet release by Tanvinur Rahman Siam, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. The [README](../README.md) gives download and extraction commands. The [dataset audit](dataset_audit.md) records release coverage and source provenance. [Mendeley version 1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
+The sole input is the FastF1-derived event-level Parquet dataset by Tanvinur Rahman Siam, DOI `10.17632/djr8rnjtjp.1`, licensed CC BY 4.0. The download and extraction commands are in the README. The dataset audit records release coverage and provenance. [README](../README.md) · [Dataset audit](dataset_audit.md) · [Mendeley version 1](https://data.mendeley.com/datasets/djr8rnjtjp/1)
 
 `src/preprocess.py` searches the configured root recursively for `datasets/year=*/event=*_session=R.parquet`. It checks required column types, filename and row event identity, the season folder and session, and one event file per season and event. It excludes the known pre-season labels and checks the remaining Grand Prix counts by season against the audited release. That snapshot omits Miami 2023 and Spain 2025. The loader only opens matching event Parquets.
 
@@ -19,7 +19,7 @@ The clean-pace benchmark requires every lap in a history and its target to meet 
 - Both pit timestamps are absent and the lap number is greater than 1. Opening laps reflect the standing start and race launch.
 - `Compound` is `SOFT`, `MEDIUM`, or `HARD`, with valid tyre age and stint. Weather and `Rainfall` play no role in eligibility. A dry compound describes the tyre choice.
 
-The realized target-lap conditions define the evaluation cohort. This is a conditional clean-race-pace benchmark. An unrestricted live forecast would also encounter laps whose pit or track status is still unknown at the cutoff. The canonical table and splits retain those laps for pit-stop analysis.
+The realized target-lap conditions define the evaluation cohort. This is a conditional clean-race-pace benchmark. An unrestricted live forecast would also encounter laps whose pit or track status is still unknown at the cutoff. The canonical table and splits retain those laps for possible pit-stop analysis.
 
 ## Forecast cutoff and consecutive windows
 

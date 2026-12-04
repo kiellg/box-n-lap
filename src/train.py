@@ -15,15 +15,16 @@ import torch
 from torch import nn
 from tqdm import tqdm
 
-from models.gru import GRURegressor
-from models.lstm import LSTMRegressor
-from models.rnn import RNNRegressor
+from models import ARCHITECTURES
 
 from .baseline import load_baseline_splits, regression_metrics
 from .dataset import (
     PROCESSED_DIR, SequenceSplit, add_sequence_arguments, check_split_years, sequence_directory, sequence_lengths,
     split_digest,
 )
+from .hidden_size_study import CAPACITY_RUNS, RESULTS_DIR as CAPACITY_RESULTS_DIR
+from .hidden_size_study import expected_run as expected_capacity_run
+from .hidden_size_study import reference_id, verify_capacity_variant
 from .recurrent_evaluation import TargetTransform, Validation, race_metrics, synchronize, validation_rows
 from .sequence_length_data import RESULTS_DIR as LENGTH_RESULTS_DIR
 from .sequence_length_data import SEQUENCE_RUNS, expected_run, load_common_length
@@ -34,7 +35,6 @@ from .training_artifacts import (
 )
 
 
-ARCHITECTURES = {"rnn": RNNRegressor, "lstm": LSTMRegressor, "gru": GRURegressor}
 SMOKE_SIZES = (2048, 1024)
 
 
@@ -83,15 +83,16 @@ class TrainConfig:
         if not 0 <= self.seed < 2**32 or (self.smoke and self.epochs > 2):
             raise ValueError("Seed must be an unsigned 32-bit integer and smoke tests can use at most two epochs")
         length, cohort = sequence_lengths(self.sequence_length, self.target_history_length)
-        if canonical.startswith("SEQ_"):
-            expected = expected_run(identifier)
+        if canonical.startswith(("SEQ_", "CAP_")):
+            is_capacity = canonical.startswith("CAP_")
+            expected = expected_capacity_run(identifier) if is_capacity else expected_run(identifier)
             actual = {**asdict(self), "target_history_length": cohort}
             excluded = {"device", "epochs", "smoke"} if self.smoke else {"device"}
             different = [key for key in actual if key in expected and key not in excluded and actual[key] != expected[key]]
-            if not self.smoke and self.device not in ("cuda", expected["device"]):
+            if not self.smoke and "device" in expected and self.device not in ("cuda", expected["device"]):
                 different.append("device")
             if different:
-                raise ValueError(f"{identifier} differs from the sequence-length design in: {', '.join(different)}")
+                raise ValueError(f"{identifier} differs from the controlled design in: {', '.join(different)}")
         return length, cohort
 
 
@@ -136,7 +137,8 @@ def train_epoch(model, optimizer, loss_function, X, y, device, batch_size, descr
 
 def start_or_resume(directory, config, transform, model, optimizer, device, resume):
     path = directory / "latest.pt"
-    if ((config["experiment_id"] in SEED_RUNS or config["experiment_id"] in SEQUENCE_RUNS)
+    if ((config["experiment_id"] in SEED_RUNS or config["experiment_id"] in SEQUENCE_RUNS
+         or config["experiment_id"] in CAPACITY_RUNS)
             and not config["smoke"]
             and (directory / "metrics.json").is_file()):
         raise ValueError(f"Experiment already completed in {directory}")
@@ -234,6 +236,10 @@ def run_experiment(options, train, validation, feature_names, directory, resume=
     if not options.smoke and options.experiment_id in SEED_RUNS:
         original, _ = SEED_RUNS[options.experiment_id]
         verify_seed_variant(config, read_json(directory.parent / original / "config.json"), options.experiment_id)
+    if not options.smoke and options.experiment_id in CAPACITY_RUNS:
+        original = reference_id(options.architecture, options.seed)
+        archived = read_json(RESULTS_DIR / original / "config.json")
+        verify_capacity_variant(config, archived, options.experiment_id, config["parameter_count"])
     transform = TargetTransform.fit(options.prediction_mode, train)
     evaluator = Validation(validation, transform, device, options.batch_size)
     X = torch.as_tensor(train.X, dtype=torch.float32, device=device)
@@ -321,7 +327,7 @@ def main(argv=None):
             directory = sequence_directory(PROCESSED_DIR, length, cohort)
             train, validation = load_baseline_splits(PROCESSED_DIR, length, cohort)
             metadata = json.loads((directory / "preprocessing.json").read_text(encoding="utf-8"))
-            root = RESULTS_DIR
+            root = CAPACITY_RESULTS_DIR / "runs" if options.experiment_id in CAPACITY_RUNS else RESULTS_DIR
         if args.smoke:
             root = SMOKE_DIR
         run_experiment(options, train, validation, metadata["feature_names"], root / options.experiment_id, resume)

@@ -99,10 +99,11 @@ def read_completed_run(directory, study):
     return CompletedRun(config, {**metrics, **scores}, np.abs(predicted - actual))
 
 
-def verify_seed42(run_dir, study):
+def verify_seed42(run_dir, study, cases=EXPERIMENTS):
     anchors = {}
     shared = None
-    for case, (architecture, mode) in EXPERIMENTS.items():
+    for case in cases:
+        architecture, mode = EXPERIMENTS[case]
         run = read_completed_run(run_dir / case, study)
         expected = {**study.settings, "seed": STUDY_SEEDS[0], "architecture": architecture, "prediction_mode": mode}
         differences = sorted(key for key, value in expected.items() if run.config.get(key) != value)

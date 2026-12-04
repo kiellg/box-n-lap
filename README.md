@@ -196,9 +196,26 @@ The runner skips verified completed runs and resumes interrupted runs. After all
 
 For individual training commands, use the sequence-length guide. [Individual runs and resuming](docs/sequence_length_experiments.md#individual-training)
 
+## Phase 6C model capacity
+
+Compare residual RNN, LSTM, and GRU models at hidden sizes 32, 64, and 128 on the original five-lap cohort. The study reuses nine Phase 6A width-64 runs and schedules eighteen new runs. From the repository root in PowerShell, verify the archives and preview the plan.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_hidden_sizes --verify-reuse
+.\.venv\Scripts\python.exe -m src.compare_hidden_sizes --plan
+```
+
+Start new runs manually with `.\experiments\run_hidden_sizes.ps1`. The runner skips verified completed runs and resumes interruptions. Once all eighteen new runs finish, generate the capacity comparison, paired bootstrap intervals, and Pareto frontier.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.compare_hidden_sizes
+```
+
+Results and 300 DPI figures go to `results/hidden_size/` and `figures/hidden_size/`. [Design, parameter counts, and individual training commands](docs/hidden_size_experiments.md)
+
 ## Project status
 
-The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5 completed the six seed 42 runs, and Phase 6A completed the three-seed comparisons. Phase 6B prepared the common-cohort arrays and reference baselines. Its 27 recurrent runs are pending manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
+The instructor approved the project. The dataset audit, preprocessing, training-only EDA, sequence preparation, and 2024 validation baselines are complete. Phase 5 completed the six seed 42 runs, Phase 6A completed the three-seed comparisons, and Phase 6B completed the common-cohort sequence-length study. Phase 6C verified nine archived capacity references and prepared eighteen new runs for manual execution. The 2025 test season is reserved for final evaluation, and pit-stop simulation is an optional extension.
 
 - [Research proposal](docs/proposal.md)
 - [Development roadmap](docs/roadmap.md)

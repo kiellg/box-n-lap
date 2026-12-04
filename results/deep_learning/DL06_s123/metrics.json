@@ -1,0 +1,13 @@
+{
+  "mae_seconds": 0.40837655475374535,
+  "rmse_seconds": 0.7695047954953004,
+  "r2": 0.9942426719157309,
+  "n_samples": 15031,
+  "experiment_id": "DL06_s123",
+  "epochs_completed": 21,
+  "best_epoch": 11,
+  "stop_reason": "patience",
+  "training_time_seconds": 7.958057500021823,
+  "inference_time_seconds": 0.02787720000196714,
+  "checkpoint_path": "C:\\Users\\Yehezkiel\\Documents\\GitHub\\box-n-lap\\results\\deep_learning\\DL06_s123\\best.pt"
+}

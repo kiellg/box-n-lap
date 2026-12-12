@@ -6,6 +6,22 @@
 
 This UBC CMPE 401 project compares vanilla RNN, LSTM, and GRU models for one-step lap-time forecasting. It studies the effects of prediction target, sequence length, hidden size, and input features on forecast error.
 
+## Technical Paper
+
+**Box n' Lap: A Comparative Study of Recurrent Neural Networks for Formula 1 Race Pace Forecasting**
+
+Yehezkiel Geanluna P Lbn Gaol  
+The University of British Columbia, 2026
+
+This six-page technical paper documents the methodology,
+90 neural training runs, controlled experiments, held-out
+evaluation, and statistical analysis conducted in this project.
+
+Prepared as an undergraduate research project for CMPE 401
+using the IEEE conference paper format.
+
+[Read the technical paper (PDF)](paper/Box_n_Lap_Paper.pdf)
+
 ## Dataset
 
 The source is Tanvinur Rahman Siam's FastF1-derived event-level Parquet dataset, licensed CC BY 4.0. The study uses the 2022-2025 technical regulation era and splits the seasons chronologically. The counts below refer to next-lap targets with five eligible preceding laps. [Mendeley Data, DOI 10.17632/djr8rnjtjp.1](https://data.mendeley.com/datasets/djr8rnjtjp/1) · [Eligibility and preprocessing](docs/preprocessing.md)

@@ -20,7 +20,7 @@ evaluation, and statistical analysis conducted in this project.
 Prepared as an undergraduate research project for CMPE 401
 using the IEEE conference paper format.
 
-[Read the technical paper (PDF)](paper/Box_n_Lap_Paper.pdf)
+[Read the technical paper (PDF)](paper/Yehezkiel_Box_n_Lap.pdf)
 
 ## Dataset
 
